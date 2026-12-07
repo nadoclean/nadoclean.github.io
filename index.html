@@ -191,7 +191,7 @@
     border-radius: 16px; overflow: hidden;
     background: var(--navy-2); border: 1px solid var(--border);
   }
-  .gal-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .gal-card img, .gal-card video { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: #000; }
   .gal-cap { padding: 12px 14px; font-size: 13px; color: var(--muted); }
   .gal-cap strong { display: block; color: var(--cream); margin-bottom: 2px; }
 
@@ -431,9 +431,23 @@
 <section id="gallery">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">PORTFOLIO</div>
+      <div class="sec-tag">PORTFOLIO &amp; LIVE WORK</div>
       <h2 class="sec-title">나도클린 실제 시공 현장</h2>
-      <p class="sec-desc">경기 · 김포 · 인천 다양한 현장을 직접 시공합니다.</p>
+      <p class="sec-desc">수납장 탈거부터 욕실 디테일까지, 경기·김포·인천 실제 현장을 직접 시공합니다.</p>
+    </div>
+    <div class="cards-3" style="margin-bottom:22px">
+      <div class="gal-card">
+        <video src="assets/video-01.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <div class="gal-cap"><strong>수납장 완전 탈거 · 내부 클리닝</strong>서랍장을 분리해 안쪽 레일과 숨은 분진까지 꼼꼼하게 제거합니다.</div>
+      </div>
+      <div class="gal-card">
+        <video src="assets/video-02.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <div class="gal-cap"><strong>욕실 수전 · 타일 정밀 세척</strong>100% 친환경 세제로 수전과 틈새 물때를 깔끔히 지워냅니다.</div>
+      </div>
+      <div class="gal-card">
+        <video src="assets/video-03.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <div class="gal-cap"><strong>반짝이는 마감 · 유리막 코팅</strong>세척 후 수전·거울에 물때 방지 유리막 코팅으로 마무리합니다.</div>
+      </div>
     </div>
     <div class="gallery">
       <div class="gal-card">
@@ -451,6 +465,14 @@
       <div class="gal-card">
         <img src="assets/work-04.jpg" alt="인천 검단 쓰리룸 청소">
         <div class="gal-cap"><strong>인천 검단 쓰리룸</strong>욕실 배수구·환풍구 분리 세척 및 유리막 코팅</div>
+      </div>
+      <div class="gal-card">
+        <img src="assets/work-05.jpg" alt="인천 검단 주방·거실">
+        <div class="gal-cap"><strong>인테리어 후 분진 클리닝</strong>바닥·몰딩·수납장 안쪽 먼지 완벽 제거</div>
+      </div>
+      <div class="gal-card">
+        <img src="assets/work-06.jpg" alt="안양 욕실 고온 스팀 살균">
+        <div class="gal-cap"><strong>욕실 고온 스팀 · 유리막 코팅</strong>세면대·거울·타일 줄눈까지 위생 마무리</div>
       </div>
     </div>
   </div>
