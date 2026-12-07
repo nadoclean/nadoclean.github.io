@@ -673,14 +673,15 @@
 
     <div class="quote-wrap">
       <div class="box">
-        <span class="label">1. 시공 지역 (수도권 전 지역 · 전국)</span>
+        <span class="label">1. 시공 지역 (수도권 전 지역 · 전국 · <span style="color:var(--gold-bright)">상세 주소 필수</span>)</span>
         <div class="chips" id="regionChips">
           <button class="chip active" data-r="서울">서울</button>
           <button class="chip" data-r="경기">경기</button>
           <button class="chip" data-r="인천">인천</button>
           <button class="chip" data-r="전국 기타">기타 지역(전국)</button>
         </div>
-        <input type="text" class="date-input" id="regionDetail" placeholder="상세 지역 입력 (예: 김포시 구래동, 안양시 동안구)" style="margin-top:8px">
+        <input type="text" class="date-input" id="regionDetail" placeholder="상세 지역 필수 입력 (예: 김포시 구래동, 안양시 동안구)" style="margin-top:8px">
+        <div id="regionErr" style="display:none;color:#ff8a8a;font-size:12.5px;margin-top:6px;font-weight:600;">⚠️ 정확한 시공 지역(예: 김포시 구래동)을 입력해 주세요.</div>
 
         <span class="label">2. 평형 선택</span>
         <div class="tier-grid" id="tierGrid">
@@ -886,11 +887,43 @@
     }
   }
 
+  const regionDetailEl = document.getElementById("regionDetail");
+  const regionErrEl = document.getElementById("regionErr");
+
+  function requireRegionDetail() {
+    if (regionDetailEl.value.trim().length > 0) {
+      regionErrEl.style.display = "none";
+      regionDetailEl.style.borderColor = "";
+      return true;
+    }
+    regionErrEl.style.display = "block";
+    regionDetailEl.style.borderColor = "#ff8a8a";
+    regionDetailEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    regionDetailEl.focus();
+    const toast = document.getElementById("toast");
+    toast.textContent = "⚠️ 상세 지역(예: 김포시 구래동)을 먼저 입력해 주세요.";
+    setTimeout(() => toast.textContent = "", 2600);
+    return false;
+  }
+
+  regionDetailEl.addEventListener("input", () => {
+    if (regionDetailEl.value.trim().length > 0) {
+      regionErrEl.style.display = "none";
+      regionDetailEl.style.borderColor = "";
+    }
+  });
+
   const kakaoModal = document.getElementById("kakaoModal");
   document.getElementById("kakaoReqBtn").addEventListener("click", () => {
+    if (!requireRegionDetail()) return;
     copyMsgText(() => {
       kakaoModal.style.display = "flex";
     });
+  });
+  document.getElementById("smsReqBtn").addEventListener("click", e => {
+    if (!requireRegionDetail()) {
+      e.preventDefault();
+    }
   });
   document.getElementById("closeKakaoModal").addEventListener("click", () => {
     kakaoModal.style.display = "none";
@@ -900,6 +933,7 @@
   });
 
   document.getElementById("copyBtn").addEventListener("click", () => {
+    if (!requireRegionDetail()) return;
     const toast = document.getElementById("toast");
     copyMsgText(ok => {
       toast.textContent = ok
