@@ -108,6 +108,9 @@
     background: var(--navy-2); border: 1px solid var(--border);
     border-radius: 18px; padding: 22px;
   }
+  .box-photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .box-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+  .box-photo .box-body { padding: 18px 20px 22px; }
   .box-num {
     font-size: 12px; font-weight: 700; color: var(--gold);
     letter-spacing: 0.1em; margin-bottom: 8px;
@@ -515,35 +518,53 @@
       <p class="sec-desc">거실부터 주방·욕실·방·현관·베란다까지 구역별 기준에 맞춰 빈틈없이 시공합니다.</p>
     </div>
     <div class="cards-3">
-      <div class="box">
-        <div class="box-num">01 · 거실</div>
-        <h3>유리창 · 창틀 · 천장 · 벽면 · 바닥 · 조명</h3>
-        <p>천장에서 바닥까지 순서대로 100% 친환경 세제를 사용해 구석의 먼지까지 꼼꼼하게 제거합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/living-wide.jpg" alt="거실 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">01 · 거실</div>
+          <h3>유리창 · 창틀 · 천장 · 벽면 · 바닥 · 조명</h3>
+          <p>천장에서 바닥까지 순서대로 100% 친환경 세제를 사용해 구석의 먼지까지 꼼꼼하게 제거합니다.</p>
+        </div>
       </div>
-      <div class="box">
-        <div class="box-num">02 · 주방</div>
-        <h3>수납장 · 선반 · 싱크대 · 후드 · 걸레받이</h3>
-        <p>분리 가능한 수납장과 걸레받이는 전부 탈거하여 생활 오염과 기름때를 친환경 세제로 꼼꼼하게 청소합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/kitchen-overview.jpg" alt="주방 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">02 · 주방</div>
+          <h3>수납장 · 선반 · 싱크대 · 후드 · 걸레받이</h3>
+          <p>분리 가능한 수납장과 걸레받이는 전부 탈거하여 생활 오염과 기름때를 친환경 세제로 꼼꼼하게 청소합니다.</p>
+        </div>
       </div>
-      <div class="box">
-        <div class="box-num">03 · 화장실</div>
-        <h3>세면대 · 변기 · 타일 · 줄눈 · 거울 · 환풍기</h3>
-        <p>타일 줄눈부터 배수구·환풍기까지 구석구석 청소하고, 물때가 생기기 쉬운 수전·거울은 유리막 코팅까지 진행합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/bath-overview.jpg" alt="화장실 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">03 · 화장실</div>
+          <h3>세면대 · 변기 · 타일 · 줄눈 · 거울 · 환풍기</h3>
+          <p>타일 줄눈부터 배수구·환풍기까지 구석구석 청소하고, 물때가 생기기 쉬운 수전·거울은 유리막 코팅까지 진행합니다.</p>
+        </div>
       </div>
-      <div class="box">
-        <div class="box-num">04 · 방</div>
-        <h3>천장 · 몰딩 · 내창 · 벽면 · 조명 · 바닥 · 창틀 · 붙박이장</h3>
-        <p>붙박이장 안쪽과 내창·창틀까지 분리해 닦고, 친환경 세제를 사용해 쾌적하게 마무리합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/room-floor.jpg" alt="방 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">04 · 방</div>
+          <h3>천장 · 몰딩 · 내창 · 벽면 · 조명 · 바닥 · 창틀 · 붙박이장</h3>
+          <p>붙박이장 안쪽과 내창·창틀까지 분리해 닦고, 친환경 세제를 사용해 쾌적하게 마무리합니다.</p>
+        </div>
       </div>
-      <div class="box">
-        <div class="box-num">05 · 현관</div>
-        <h3>바닥 타일 · 줄눈 · 신발장 · 중문 · 문틀</h3>
-        <p>신발장 선반 안쪽부터 중문 문틀까지, 친환경 세제를 사용해 바닥 타일과 줄눈의 묵은 때까지 꼼꼼하게 청소합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/entrance-hall.jpg" alt="현관 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">05 · 현관</div>
+          <h3>바닥 타일 · 줄눈 · 신발장 · 중문 · 문틀</h3>
+          <p>신발장 선반 안쪽부터 중문 문틀까지, 친환경 세제를 사용해 바닥 타일과 줄눈의 묵은 때까지 꼼꼼하게 청소합니다.</p>
+        </div>
       </div>
-      <div class="box">
-        <div class="box-num">06 · 베란다</div>
-        <h3>바닥 · 창틀 · 유리창 · 벽면 · 배수구</h3>
-        <p>바닥 타일부터 외부 창틀·유리창·배수구까지 친환경 세제로 묵은 먼지와 오염을 깔끔하게 정리합니다.</p>
+      <div class="box box-photo">
+        <img src="assets/netlify/balcony-floor-2.jpg" alt="베란다 청소 완료 현장" loading="lazy">
+        <div class="box-body">
+          <div class="box-num">06 · 베란다</div>
+          <h3>바닥 · 창틀 · 유리창 · 벽면 · 배수구</h3>
+          <p>바닥 타일부터 외부 창틀·유리창·배수구까지 친환경 세제로 묵은 먼지와 오염을 깔끔하게 정리합니다.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -716,7 +737,8 @@
         <div class="cta-stack">
           <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="btn-gold cta-full" style="text-align:center">💬 카카오톡 1:1 채팅으로 바로 문의하기</a>
           <button class="btn-outline" id="copyBtn">📋 견적 내용 복사</button>
-          <a href="tel:01068087830" class="btn-outline" style="text-align:center">📞 전화 문의</a>
+          <a href="tel:01049915747" class="btn-outline" style="text-align:center">📞 010-4991-5747</a>
+          <a href="tel:01068087830" class="btn-outline" style="text-align:center">📞 010-6808-7830</a>
         </div>
         <div class="toast" id="toast"></div>
       </div>
@@ -758,13 +780,14 @@
 <footer>
   <div class="container">
     <div class="foot-links">
+      <a href="tel:01049915747">📞 010-4991-5747</a>
       <a href="tel:01068087830">📞 010-6808-7830</a>
       <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener">💬 카카오톡 문의</a>
       <a href="https://www.instagram.com/nadoclean_home/" target="_blank" rel="noopener">📸 인스타그램 @nadoclean_home</a>
       <a href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">📝 네이버 블로그</a>
     </div>
     <div>나도클린 · 서울·경기·인천 수도권 전 지역 및 전국 프리미엄 입주청소 전문</div>
-    <div style="margin-top:8px;font-size:12px;opacity:.75">상호 나도클린 · 대표 문찬주 · 사업자등록번호 843-02-04256<br>주소 경기도 김포시 김포대로926번길 88-27 · 대표번호 010-6808-7830</div>
+    <div style="margin-top:8px;font-size:12px;opacity:.75">상호 나도클린 · 대표 문찬주 · 사업자등록번호 843-02-04256<br>주소 경기도 김포시 김포대로926번길 88-27 · 대표번호 010-4991-5747 · 010-6808-7830</div>
   </div>
 </footer>
 
