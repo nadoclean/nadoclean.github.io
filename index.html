@@ -317,7 +317,7 @@
       <a href="#live-work">시공 영상</a>
       <a href="#scope">청소 범위</a>
       <a href="#gallery">갤러리</a>
-      <a href="#quote">단가 · 견적</a>
+      <a href="#quote">견적 요청</a>
       <a href="#faq">Q&amp;A</a>
     </nav>
     <a href="#quote" class="nav-cta">무료 견적 문의</a>
@@ -667,8 +667,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="sec-tag">INSTANT QUOTE &amp; BOOKING</div>
-      <h2 class="sec-title">입주청소 예상 견적 · 예약 문의</h2>
-      <p class="sec-desc">지역, 평형, 희망 날짜를 고르시면 바로 문의하실 수 있습니다.</p>
+      <h2 class="sec-title">간편 견적 요청 · 예약 문의</h2>
+      <p class="sec-desc">지역, 평형, 희망 날짜를 고르시면 카카오톡 1:1 상담으로 맞춤 견적을 바로 안내해 드립니다.</p>
     </div>
 
     <div class="quote-wrap">
@@ -684,12 +684,12 @@
 
         <span class="label">2. 평형 선택</span>
         <div class="tier-grid" id="tierGrid">
-          <button class="tier-btn" data-t="u9"><span class="tier-name">9평 이하 (원룸)</span><span class="tier-price">15만원</span></button>
-          <button class="tier-btn active" data-t="r15"><span class="tier-name">12평 이하 (1.5룸)</span><span class="tier-price">17만원</span></button>
-          <button class="tier-btn" data-t="u19"><span class="tier-name">19평 이하 (아파트·빌라·주택)</span><span class="tier-price">24만원</span></button>
-          <button class="tier-btn" data-t="p2025"><span class="tier-name">20평 ~ 25평</span><span class="tier-price">29만원</span></button>
-          <button class="tier-btn" data-t="p2630"><span class="tier-name">26평 ~ 30평</span><span class="tier-price">34만원</span></button>
-          <button class="tier-btn" data-t="p31"><span class="tier-name">31평 이상</span><span class="tier-price">평당 13,000원</span></button>
+          <button class="tier-btn" data-t="u9"><span class="tier-name">9평 이하 (원룸)</span></button>
+          <button class="tier-btn active" data-t="r15"><span class="tier-name">12평 이하 (1.5룸)</span></button>
+          <button class="tier-btn" data-t="u19"><span class="tier-name">19평 이하 (아파트·빌라·주택)</span></button>
+          <button class="tier-btn" data-t="p2025"><span class="tier-name">20평 ~ 25평</span></button>
+          <button class="tier-btn" data-t="p2630"><span class="tier-name">26평 ~ 30평</span></button>
+          <button class="tier-btn" data-t="p31"><span class="tier-name">31평 이상</span></button>
         </div>
 
         <div class="row-31" id="row31">
@@ -712,31 +712,27 @@
 
       <div class="box receipt">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <strong style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--gold-bright)">예상 견적 내역</strong>
-          <span style="font-size:12px;color:var(--muted)" id="metaLabel">인천 · 1.5룸</span>
+          <strong style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--gold-bright)">견적 요청 내역</strong>
+          <span style="font-size:12px;color:var(--muted)" id="metaLabel">서울 · 12평 이하 (1.5룸)</span>
         </div>
 
-        <div class="r-line"><span>기본 입주청소 견적</span><strong id="baseAmt">170,000원</strong></div>
         <div class="r-line"><span>피톤치드 · 스팀 살균 · 유리막 코팅</span><span style="color:var(--ok);font-weight:700">무료 포함</span></div>
         <div class="r-line"><span>100% 친환경 세제 사용</span><span style="color:var(--ok);font-weight:700">기본 적용</span></div>
         <div class="r-line"><span>1주일 이내 무상 A/S</span><span style="color:var(--ok);font-weight:700">보장</span></div>
 
         <div class="total-box">
-          <div class="total-top">
-            <span style="font-size:13px;color:var(--muted)">기본 견적 금액</span>
-            <span class="total-amt" id="totalAmt">170,000원</span>
+          <div class="total-top" style="justify-content:space-between">
+            <span style="font-size:13px;color:var(--muted)">견적 안내 방식</span>
+            <span style="font-size:15px;font-weight:700;color:var(--gold-bright)">카톡 · 전화 맞춤 안내</span>
           </div>
-          <div class="dep-row">
-            <span>예약금 (30%): <strong style="color:var(--cream)" id="depAmt">51,000원</strong></span>
-            <span>잔금: <strong style="color:var(--cream)" id="balAmt">119,000원</strong></span>
-          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:6px">선택하신 조건을 카카오톡으로 보내 주시면 정확한 견적과 가능 일정을 바로 안내해 드립니다.</div>
         </div>
 
         <div class="msg-preview" id="msgPreview"></div>
 
         <div class="cta-stack">
-          <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="btn-gold cta-full" style="text-align:center">💬 카카오톡 1:1 채팅으로 바로 문의하기</a>
-          <button class="btn-outline" id="copyBtn">📋 견적 내용 복사</button>
+          <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" id="kakaoReqBtn" class="btn-gold cta-full" style="text-align:center">💬 카카오톡 1:1 채팅으로 견적 요청하기</a>
+          <button class="btn-outline" id="copyBtn">📋 요청 내용 복사</button>
           <a href="tel:01049915747" class="btn-outline" style="text-align:center">📞 010-4991-5747</a>
           <a href="tel:01068087830" class="btn-outline" style="text-align:center">📞 010-6808-7830</a>
         </div>
@@ -794,20 +790,18 @@
 <script>
 (function() {
   const TIERS = {
-    u9:    { label: "9평 이하 (원룸)", price: 150000 },
-    r15:   { label: "12평 이하 (1.5룸)", price: 170000 },
-    u19:   { label: "19평 이하 (아파트·빌라·주택)", price: 240000 },
-    p2025: { label: "20평 ~ 25평", price: 290000 },
-    p2630: { label: "26평 ~ 30평", price: 340000 },
-    p31:   { label: "31평 이상", price: null }
+    u9:    { label: "9평 이하 (원룸)" },
+    r15:   { label: "12평 이하 (1.5룸)" },
+    u19:   { label: "19평 이하 (아파트·빌라·주택)" },
+    p2025: { label: "20평 ~ 25평" },
+    p2630: { label: "26평 ~ 30평" },
+    p31:   { label: "31평 이상" }
   };
 
   let region = "서울";
   let tier = "r15";
   let p31 = 34;
   const opts = new Set();
-
-  const fmt = n => n.toLocaleString("ko-KR") + "원";
 
   function update() {
     document.querySelectorAll("#regionChips .chip").forEach(c => c.classList.toggle("active", c.dataset.r === region));
@@ -819,24 +813,17 @@
     const regionDisplay = detail ? `${region} ${detail}` : region;
 
     const tObj = TIERS[tier];
-    const base = tier === "p31" ? p31 * 13000 : tObj.price;
     const sizeText = tier === "p31" ? p31 + "평" : tObj.label;
-    const dep = Math.round(base * 0.3);
-    const bal = base - dep;
 
     document.getElementById("metaLabel").textContent = `${regionDisplay} · ${sizeText}`;
-    document.getElementById("baseAmt").textContent = fmt(base);
-    document.getElementById("totalAmt").textContent = fmt(base);
-    document.getElementById("depAmt").textContent = fmt(dep);
-    document.getElementById("balAmt").textContent = fmt(bal);
 
     const wish = document.getElementById("wishDate").value;
     const dateLine = wish ? `\n• 희망 날짜: ${wish}` : "";
     const optList = Array.from(opts);
-    const optLine = optList.length ? `\n• 현장 확인 사항: ${optList.join(", ")} (추가 비용은 현장 판단 후 안내)` : "";
+    const optLine = optList.length ? `\n• 현장 확인 사항: ${optList.join(", ")}` : "";
 
     document.getElementById("msgPreview").textContent =
-      `[나도클린 입주청소 문의]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 기본 견적: ${fmt(base)} (예약금 30% ${fmt(dep)} / 잔금 70% ${fmt(bal)})\n• 무료 서비스: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용`;
+      `[나도클린 입주청소 견적 요청]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 무료 서비스 포함: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용\n• 견적 금액과 가능 일정 안내 부탁드립니다!`;
   }
 
   document.querySelectorAll("#regionChips .chip").forEach(c => {
@@ -859,13 +846,20 @@
   });
   document.getElementById("wishDate").addEventListener("change", update);
 
+  document.getElementById("kakaoReqBtn").addEventListener("click", () => {
+    const txt = document.getElementById("msgPreview").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+  });
+
   document.getElementById("copyBtn").addEventListener("click", () => {
     const txt = document.getElementById("msgPreview").textContent;
     const toast = document.getElementById("toast");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => {
-        toast.textContent = "선택하신 견적 내용이 복사되었어요!";
-        setTimeout(() => toast.textContent = "", 2400);
+        toast.textContent = "견적 요청 내용이 복사되었어요! 카톡에 붙여넣어 보내주세요.";
+        setTimeout(() => toast.textContent = "", 2600);
       });
     }
   });
