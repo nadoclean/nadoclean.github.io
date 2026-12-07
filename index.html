@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>나도클린 | 경기·김포·인천 프리미엄 입주청소</title>
-<meta name="description" content="전국 최저가는 아니지만, 전국 최고 퀄리티. 100% 친환경 세제와 완전 탈거 클리닝, 유리막 코팅·스팀 살균·피톤치드 무료 시공까지 — 나도클린 공식 홈페이지">
+<title>나도클린 | 수도권·전국 프리미엄 입주청소</title>
+<meta name="description" content="전국 최저가는 아니지만, 전국 최고 퀄리티. 서울·경기·인천 수도권 전 지역 및 전국 출장, 100% 친환경 세제와 완전 탈거 클리닝 — 나도클린 공식 홈페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -359,12 +359,14 @@
 
     <div class="quote-wrap">
       <div class="box">
-        <span class="label">1. 시공 지역</span>
+        <span class="label">1. 시공 지역 (수도권 전 지역 · 전국)</span>
         <div class="chips" id="regionChips">
-          <button class="chip active" data-r="인천">인천</button>
-          <button class="chip" data-r="김포">김포</button>
+          <button class="chip active" data-r="서울">서울</button>
           <button class="chip" data-r="경기">경기</button>
+          <button class="chip" data-r="인천">인천</button>
+          <button class="chip" data-r="전국 기타">기타 지역(전국)</button>
         </div>
+        <input type="text" class="date-input" id="regionDetail" placeholder="상세 지역 입력 (예: 김포시 구래동, 안양시 동안구)" style="margin-top:8px">
 
         <span class="label">2. 평형 선택</span>
         <div class="tier-grid" id="tierGrid">
@@ -433,7 +435,7 @@
     <div class="sec-head">
       <div class="sec-tag">PORTFOLIO &amp; LIVE WORK</div>
       <h2 class="sec-title">나도클린 실제 시공 현장</h2>
-      <p class="sec-desc">수납장 탈거부터 욕실 디테일까지, 경기·김포·인천 실제 현장을 직접 시공합니다.</p>
+      <p class="sec-desc">수납장 탈거부터 욕실 디테일까지, 서울·경기·인천 수도권과 전국 현장을 직접 시공합니다.</p>
     </div>
     <div class="cards-3" style="margin-bottom:22px">
       <div class="gal-card">
@@ -513,7 +515,7 @@
       <a href="https://www.instagram.com/nadoclean_home/" target="_blank" rel="noopener">📸 인스타그램 @nadoclean_home</a>
       <a href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">📝 네이버 블로그</a>
     </div>
-    <div>나도클린 · 경기 · 김포 · 인천 프리미엄 입주청소 전문</div>
+    <div>나도클린 · 서울·경기·인천 수도권 전 지역 및 전국 프리미엄 입주청소 전문</div>
   </div>
 </footer>
 
@@ -528,7 +530,7 @@
     p31:   { label: "31평 이상", price: null }
   };
 
-  let region = "인천";
+  let region = "서울";
   let tier = "r15";
   let p31 = 34;
   const opts = new Set();
@@ -541,13 +543,16 @@
     document.getElementById("row31").classList.toggle("show", tier === "p31");
     document.getElementById("num31").textContent = p31;
 
+    const detail = document.getElementById("regionDetail").value.trim();
+    const regionDisplay = detail ? `${region} ${detail}` : region;
+
     const tObj = TIERS[tier];
     const base = tier === "p31" ? p31 * 13000 : tObj.price;
     const sizeText = tier === "p31" ? p31 + "평" : tObj.label;
     const dep = Math.round(base * 0.3);
     const bal = base - dep;
 
-    document.getElementById("metaLabel").textContent = `${region} · ${sizeText}`;
+    document.getElementById("metaLabel").textContent = `${regionDisplay} · ${sizeText}`;
     document.getElementById("baseAmt").textContent = fmt(base);
     document.getElementById("totalAmt").textContent = fmt(base);
     document.getElementById("depAmt").textContent = fmt(dep);
@@ -559,12 +564,13 @@
     const optLine = optList.length ? `\n• 현장 확인 사항: ${optList.join(", ")} (추가 비용은 현장 판단 후 안내)` : "";
 
     document.getElementById("msgPreview").textContent =
-      `[나도클린 입주청소 문의]\n• 지역 / 평형: ${region} · ${sizeText}${dateLine}${optLine}\n• 기본 견적: ${fmt(base)} (예약금 30% ${fmt(dep)})\n• 무료 서비스: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용`;
+      `[나도클린 입주청소 문의]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 기본 견적: ${fmt(base)} (예약금 30% ${fmt(dep)})\n• 무료 서비스: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용`;
   }
 
   document.querySelectorAll("#regionChips .chip").forEach(c => {
     c.addEventListener("click", () => { region = c.dataset.r; update(); });
   });
+  document.getElementById("regionDetail").addEventListener("input", update);
   document.querySelectorAll("#tierGrid .tier-btn").forEach(b => {
     b.addEventListener("click", () => { tier = b.dataset.t; update(); });
   });
