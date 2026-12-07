@@ -731,21 +731,11 @@
         <input type="text" class="date-input" id="regionDetail" placeholder="상세 지역 필수 입력 (예: 김포시 구래동, 안양시 동안구)" style="margin-top:8px">
         <div id="regionErr" style="display:none;color:#ff8a8a;font-size:12.5px;margin-top:6px;font-weight:600;">⚠️ 정확한 시공 지역(예: 김포시 구래동)을 입력해 주세요.</div>
 
-        <span class="label">2. 평형 선택</span>
-        <div class="tier-grid" id="tierGrid">
-          <button class="tier-btn" data-t="u9"><span class="tier-name">9평 이하 (원룸)</span></button>
-          <button class="tier-btn active" data-t="r15"><span class="tier-name">12평 이하 (1.5룸)</span></button>
-          <button class="tier-btn" data-t="u19"><span class="tier-name">19평 이하 (아파트·빌라·주택)</span></button>
-          <button class="tier-btn" data-t="p2025"><span class="tier-name">20평 ~ 25평</span></button>
-          <button class="tier-btn" data-t="p2630"><span class="tier-name">26평 ~ 30평</span></button>
-          <button class="tier-btn" data-t="p31"><span class="tier-name">31평 이상</span></button>
-        </div>
-
-        <div class="row-31" id="row31">
-          <span style="font-size:13px;color:var(--muted)">평수</span>
-          <input type="range" id="range31" min="31" max="70" value="34">
-          <strong style="color:var(--gold-bright)"><span id="num31">34</span>평</strong>
-        </div>
+        <span class="label">2. 평수 · 구조 입력 (<span style="color:var(--gold-bright)">둘 다 필수 입력</span>)</span>
+        <input type="text" class="date-input" id="pyeongInput" placeholder="정확한 평수 입력 (예: 24평, 12평)">
+        <div id="pyeongErr" style="display:none;color:#ff8a8a;font-size:12.5px;margin-top:6px;font-weight:600;">⚠️ 정확한 평수(예: 24평)를 입력해 주세요.</div>
+        <input type="text" class="date-input" id="roomSpecInput" placeholder="방·화장실·베란다 개수 (예: 방2화1베1)" style="margin-top:8px">
+        <div id="roomErr" style="display:none;color:#ff8a8a;font-size:12.5px;margin-top:6px;font-weight:600;">⚠️ 구조를 입력해 주세요 (예: 방2화1베1 = 방2개·화장실1개·베란다1개).</div>
 
         <span class="label">3. 현장 특이사항 (해당 시 체크 · 추가 비용은 현장 판단 후 안내)</span>
         <div class="chips" id="optChips">
@@ -769,7 +759,7 @@
       <div class="box receipt">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <strong style="font-family:'Noto Serif KR',serif;font-size:18px;color:var(--gold-bright)">견적 요청 내역</strong>
-          <span style="font-size:12px;color:var(--muted)" id="metaLabel">서울 · 12평 이하 (1.5룸)</span>
+          <span style="font-size:12px;color:var(--muted)" id="metaLabel">서울 · 평수/구조 입력 대기</span>
         </div>
 
         <div class="r-line"><span>피톤치드 · 스팀 살균 · 유리막 코팅</span><span style="color:var(--ok);font-weight:700">무료 포함</span></div>
@@ -858,43 +848,45 @@
 
 <script>
 (function() {
-  const TIERS = {
-    u9:    { label: "9평 이하 (원룸)" },
-    r15:   { label: "12평 이하 (1.5룸)" },
-    u19:   { label: "19평 이하 (아파트·빌라·주택)" },
-    p2025: { label: "20평 ~ 25평" },
-    p2630: { label: "26평 ~ 30평" },
-    p31:   { label: "31평 이상" }
-  };
-
   let region = "서울";
-  let tier = "r15";
-  let p31 = 34;
   let wishTime = "오전 (08:00~)";
   const opts = new Set();
+
+  const regionDetailEl = document.getElementById("regionDetail");
+  const regionErrEl = document.getElementById("regionErr");
+  const pyeongInputEl = document.getElementById("pyeongInput");
+  const pyeongErrEl = document.getElementById("pyeongErr");
+  const roomSpecEl = document.getElementById("roomSpecInput");
+  const roomErrEl = document.getElementById("roomErr");
+  const wishDateEl = document.getElementById("wishDate");
+  const dateErrEl = document.getElementById("dateErr");
+
+  function formatPyeong(val) {
+    const v = val.trim();
+    if (!v) return "";
+    return /^\d+(\.\d+)?$/.test(v) ? v + "평" : v;
+  }
 
   function update() {
     document.querySelectorAll("#regionChips .chip").forEach(c => c.classList.toggle("active", c.dataset.r === region));
     document.querySelectorAll("#timeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.time === wishTime));
-    document.querySelectorAll("#tierGrid .tier-btn").forEach(b => b.classList.toggle("active", b.dataset.t === tier));
-    document.getElementById("row31").classList.toggle("show", tier === "p31");
-    document.getElementById("num31").textContent = p31;
 
-    const detail = document.getElementById("regionDetail").value.trim();
+    const detail = regionDetailEl.value.trim();
     const regionDisplay = detail ? `${region} ${detail}` : region;
 
-    const tObj = TIERS[tier];
-    const sizeText = tier === "p31" ? p31 + "평" : tObj.label;
+    const pyeongText = formatPyeong(pyeongInputEl.value) || "평수 미입력";
+    const roomText = roomSpecEl.value.trim() || "구조 미입력";
+    const sizeText = `${pyeongText} (${roomText})`;
 
     document.getElementById("metaLabel").textContent = `${regionDisplay} · ${sizeText}`;
 
-    const wish = document.getElementById("wishDate").value;
+    const wish = wishDateEl.value;
     const dateLine = wish ? `\n• 희망 일시: ${wish} · ${wishTime}` : `\n• 희망 시간대: ${wishTime}`;
     const optList = Array.from(opts);
     const optLine = optList.length ? `\n• 현장 확인 사항: ${optList.join(", ")}` : "";
 
     const msgText =
-      `[나도클린 입주청소 견적 요청]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 무료 서비스 포함: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용\n• 견적 금액과 가능 일정 안내 부탁드립니다!`;
+      `[나도클린 입주청소 견적 요청]\n• 지역 / 평수·구조: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 무료 서비스 포함: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용\n• 견적 금액과 가능 일정 안내 부탁드립니다!`;
     document.getElementById("msgPreview").textContent = msgText;
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -907,12 +899,26 @@
   document.querySelectorAll("#timeChips .chip").forEach(c => {
     c.addEventListener("click", () => { wishTime = c.dataset.time; update(); });
   });
-  document.getElementById("regionDetail").addEventListener("input", update);
-  document.querySelectorAll("#tierGrid .tier-btn").forEach(b => {
-    b.addEventListener("click", () => { tier = b.dataset.t; update(); });
+  regionDetailEl.addEventListener("input", () => {
+    if (regionDetailEl.value.trim().length > 0) {
+      regionErrEl.style.display = "none";
+      regionDetailEl.style.borderColor = "";
+    }
+    update();
   });
-  document.getElementById("range31").addEventListener("input", e => {
-    p31 = Number(e.target.value); update();
+  pyeongInputEl.addEventListener("input", () => {
+    if (pyeongInputEl.value.trim().length > 0) {
+      pyeongErrEl.style.display = "none";
+      pyeongInputEl.style.borderColor = "";
+    }
+    update();
+  });
+  roomSpecEl.addEventListener("input", () => {
+    if (roomSpecEl.value.trim().length > 0) {
+      roomErrEl.style.display = "none";
+      roomSpecEl.style.borderColor = "";
+    }
+    update();
   });
   document.querySelectorAll("#optChips .chip").forEach(c => {
     c.addEventListener("click", () => {
@@ -922,7 +928,14 @@
       update();
     });
   });
-  document.getElementById("wishDate").addEventListener("change", update);
+  wishDateEl.addEventListener("change", update);
+  wishDateEl.addEventListener("input", () => {
+    if (wishDateEl.value) {
+      dateErrEl.style.display = "none";
+      wishDateEl.style.borderColor = "";
+    }
+    update();
+  });
 
   function copyMsgText(cb) {
     const el = document.getElementById("msgPreview");
@@ -946,51 +959,29 @@
     }
   }
 
-  const regionDetailEl = document.getElementById("regionDetail");
-  const regionErrEl = document.getElementById("regionErr");
-  const wishDateEl = document.getElementById("wishDate");
-  const dateErrEl = document.getElementById("dateErr");
-
   function requireQuoteInputs() {
     const toast = document.getElementById("toast");
-    if (regionDetailEl.value.trim().length === 0) {
-      regionErrEl.style.display = "block";
-      regionDetailEl.style.borderColor = "#ff8a8a";
-      regionDetailEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      regionDetailEl.focus();
-      toast.textContent = "⚠️ 상세 지역(예: 김포시 구래동)을 먼저 입력해 주세요.";
-      setTimeout(() => toast.textContent = "", 2600);
-      return false;
+    const checks = [
+      { el: regionDetailEl, err: regionErrEl, ok: regionDetailEl.value.trim().length > 0, msg: "⚠️ 상세 지역(예: 김포시 구래동)을 먼저 입력해 주세요." },
+      { el: pyeongInputEl,  err: pyeongErrEl, ok: pyeongInputEl.value.trim().length > 0,  msg: "⚠️ 정확한 평수(예: 24평)를 입력해 주세요." },
+      { el: roomSpecEl,     err: roomErrEl,   ok: roomSpecEl.value.trim().length > 0,     msg: "⚠️ 구조를 입력해 주세요 (예: 방2화1베1)." },
+      { el: wishDateEl,     err: dateErrEl,   ok: !!wishDateEl.value,                       msg: "⚠️ 희망 청소 날짜를 선택해 주세요." }
+    ];
+    for (const c of checks) {
+      if (!c.ok) {
+        c.err.style.display = "block";
+        c.el.style.borderColor = "#ff8a8a";
+        c.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        c.el.focus();
+        toast.textContent = c.msg;
+        setTimeout(() => toast.textContent = "", 2600);
+        return false;
+      }
+      c.err.style.display = "none";
+      c.el.style.borderColor = "";
     }
-    regionErrEl.style.display = "none";
-    regionDetailEl.style.borderColor = "";
-
-    if (!wishDateEl.value) {
-      dateErrEl.style.display = "block";
-      wishDateEl.style.borderColor = "#ff8a8a";
-      wishDateEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      wishDateEl.focus();
-      toast.textContent = "⚠️ 희망 청소 날짜를 선택해 주세요.";
-      setTimeout(() => toast.textContent = "", 2600);
-      return false;
-    }
-    dateErrEl.style.display = "none";
-    wishDateEl.style.borderColor = "";
     return true;
   }
-
-  regionDetailEl.addEventListener("input", () => {
-    if (regionDetailEl.value.trim().length > 0) {
-      regionErrEl.style.display = "none";
-      regionDetailEl.style.borderColor = "";
-    }
-  });
-  wishDateEl.addEventListener("input", () => {
-    if (wishDateEl.value) {
-      dateErrEl.style.display = "none";
-      wishDateEl.style.borderColor = "";
-    }
-  });
 
   const kakaoModal = document.getElementById("kakaoModal");
   document.getElementById("kakaoReqBtn").addEventListener("click", () => {
