@@ -60,25 +60,60 @@
 
   /* Hero */
   .hero {
-    padding: 64px 0 56px;
-    background: radial-gradient(circle at 50% 0%, rgba(208, 176, 116, 0.14), transparent 62%);
+    position: relative; overflow: hidden;
+    padding: 76px 0 68px;
+    background: var(--navy);
     text-align: center;
   }
-  .hero-emblem { width: 92px; height: 92px; object-fit: contain; margin-bottom: 14px; }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .hero-slide {
+    position: absolute; inset: -4%;
+    background-size: cover; background-position: center;
+    opacity: 0; transform: scale(1.08) translateY(14px);
+    animation: heroSlideFade 18s infinite ease-in-out;
+    will-change: opacity, transform;
+  }
+  .hero-slide:nth-child(1) { background-image: url('assets/netlify/hero-living.jpg'); animation-delay: 0s; }
+  .hero-slide:nth-child(2) { background-image: url('assets/netlify/living-wide.jpg'); animation-delay: 6s; }
+  .hero-slide:nth-child(3) { background-image: url('assets/netlify/kitchen-overview.jpg'); animation-delay: 12s; }
+  @keyframes heroSlideFade {
+    0%   { opacity: 0; transform: scale(1.09) translateY(16px); }
+    8%   { opacity: 0.42; }
+    33%  { opacity: 0.42; transform: scale(1.02) translateY(0); }
+    42%  { opacity: 0; transform: scale(1.0) translateY(-8px); }
+    100% { opacity: 0; }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(8,21,43,0.62) 0%, rgba(8,21,43,0.72) 55%, rgba(8,21,43,0.97) 100%);
+  }
+  .hero .container { position: relative; z-index: 2; }
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-rise-1 { animation: heroRise 0.8s cubic-bezier(.22,.61,.36,1) both; }
+  .hero-rise-2 { animation: heroRise 0.8s cubic-bezier(.22,.61,.36,1) 0.14s both; }
+  .hero-rise-3 { animation: heroRise 0.8s cubic-bezier(.22,.61,.36,1) 0.28s both; }
+  .hero-emblem { width: 92px; height: 92px; object-fit: contain; margin-bottom: 14px; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
   .eyebrow {
     display: inline-block; padding: 5px 14px; border-radius: 999px;
-    border: 1px solid var(--border); color: var(--gold);
+    border: 1px solid rgba(208,176,116,0.45); background: rgba(8,21,43,0.45); color: var(--gold);
     font-size: 12px; letter-spacing: 0.12em; margin-bottom: 16px;
   }
   h1 {
     font-family: "Noto Serif KR", serif;
-    font-size: clamp(28px, 5vw, 46px);
-    line-height: 1.3; margin: 0 0 16px;
+    font-size: clamp(27px, 5vw, 46px);
+    line-height: 1.32; margin: 0 0 16px;
+    word-break: keep-all;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.4);
   }
   .gold-text { color: var(--gold-bright); }
   .hero-sub {
     max-width: 620px; margin: 0 auto 28px;
-    color: var(--muted); font-size: 16px;
+    color: #dbe2ef; font-size: 15.5px; word-break: keep-all;
   }
   .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .btn-gold {
@@ -325,16 +360,22 @@
 </header>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="container">
-    <img src="assets/emblem-clean.png" alt="나도클린" class="hero-emblem"><br>
-    <span class="eyebrow">PREMIUM CLEANING · NADOCLEAN</span>
-    <h1>전국 최저가는 아니지만,<br><span class="gold-text">전국 최고 퀄리티</span>를 약속합니다</h1>
-    <p class="hero-sub">
+    <img src="assets/emblem-clean.png" alt="나도클린" class="hero-emblem hero-rise-1"><br>
+    <span class="eyebrow hero-rise-1">PREMIUM CLEANING · NADOCLEAN</span>
+    <h1 class="hero-rise-2">전국 최저가는 아니지만,<br><span class="gold-text">전국 최고 퀄리티</span>를 약속합니다</h1>
+    <p class="hero-sub hero-rise-2">
       보이지 않는 수납장·배수구·환풍구·주방 걸레받이 안쪽까지 완전 탈거 클리닝.<br>
       100% 친환경 세제와 무료 케어 3종으로 새집처럼 쾌적한 입주를 준비해 드립니다.
     </p>
-    <div class="hero-btns">
-      <a href="#quote" class="btn-gold">지금 바로 견적 확인하기</a>
+    <div class="hero-btns hero-rise-3">
+      <a href="#quote" class="btn-gold">지금 바로 견적 요청하기</a>
       <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="btn-outline">카카오톡 1:1 상담</a>
     </div>
   </div>
