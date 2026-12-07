@@ -197,6 +197,14 @@
   }
   .gal-arrow:hover { background: rgba(208,176,116,0.2); }
   .gal-hint { font-size: 12px; color: var(--muted); }
+  .video-slider {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .video-slider::-webkit-scrollbar { display: none; }
+  .video-slider .gal-card { flex: 0 0 76%; scroll-snap-align: start; }
+  @media (min-width: 760px) { .video-slider .gal-card { flex: 1 1 0; min-width: 220px; } }
   .sub-head { margin: 44px 0 22px; text-align: center; }
   .sub-head .sec-title { font-size: clamp(19px, 2.8vw, 24px); }
 
@@ -302,9 +310,10 @@
     </a>
     <nav class="nav-links">
       <a href="#before-after">전·후 비교</a>
-      <a href="#gallery">시공 현장</a>
       <a href="#strengths">시공 원칙</a>
+      <a href="#live-work">시공 영상</a>
       <a href="#scope">청소 범위</a>
+      <a href="#gallery">갤러리</a>
       <a href="#quote">단가 · 견적</a>
       <a href="#faq">Q&amp;A</a>
     </nav>
@@ -443,7 +452,7 @@
       <h2 class="sec-title">나도클린 실제 시공 현장</h2>
       <p class="sec-desc">수납장 탈거부터 욕실 디테일까지, 서울·경기·인천 수도권과 전국 현장을 직접 시공합니다.</p>
     </div>
-    <div class="cards-2" style="margin-bottom:22px">
+    <div class="video-slider" id="videoSlider">
       <div class="gal-card">
         <video src="assets/video-01.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
         <div class="gal-cap"><strong>수납장 완전 탈거 · 내부 클리닝</strong>서랍장을 분리해 안쪽 레일과 숨은 분진까지 꼼꼼하게 제거합니다.</div>
@@ -460,6 +469,11 @@
         <video src="assets/video-04.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
         <div class="gal-cap"><strong>피톤치드 케어 연무 시공</strong>전용 장비로 실내 공기 중 잔여 냄새와 미세 유해 물질까지 케어합니다.</div>
       </div>
+    </div>
+    <div class="gal-nav">
+      <button type="button" class="gal-arrow" aria-label="이전 영상" onclick="document.getElementById('videoSlider').scrollBy({left:-280,behavior:'smooth'})">‹</button>
+      <span class="gal-hint">좌우로 밀어서 넘기기 · 4개 영상</span>
+      <button type="button" class="gal-arrow" aria-label="다음 영상" onclick="document.getElementById('videoSlider').scrollBy({left:280,behavior:'smooth'})">›</button>
     </div>
     
     
@@ -750,6 +764,7 @@
       <a href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">📝 네이버 블로그</a>
     </div>
     <div>나도클린 · 서울·경기·인천 수도권 전 지역 및 전국 프리미엄 입주청소 전문</div>
+    <div style="margin-top:8px;font-size:12px;opacity:.75">상호 나도클린 · 대표 문찬주 · 사업자등록번호 843-02-04256<br>주소 경기도 김포시 김포대로926번길 88-27 · 대표번호 010-6808-7830</div>
   </div>
 </footer>
 
