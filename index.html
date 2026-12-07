@@ -229,7 +229,7 @@
     border: 1px solid rgba(208,176,116,0.2);
   }
   @media (min-width: 640px) { .sg { flex: 0 0 260px; } }
-  .sg img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .sg img, .sg video { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #000; }
   .sg figcaption { padding: 9px 12px 10px; font-size: 12.5px; color: var(--cream); text-align: center; }
   .sg.hide { display: none; }
   .gal-nav {
@@ -655,9 +655,14 @@
       <button type="button" class="gal-tab" data-cat="room">거실·방</button>
       <button type="button" class="gal-tab" data-cat="window">창틀·베란다</button>
       <button type="button" class="gal-tab" data-cat="entrance">현관</button>
+      <button type="button" class="gal-tab" data-cat="phyto">피톤치드</button>
     </div>
     <div class="gal-slider-wrap">
       <div class="site-gal" id="siteGal">
+      <figure class="sg" data-cat="phyto"><video src="assets/phyto-01.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>피톤치드 연무 케어 ①</figcaption></figure>
+      <figure class="sg" data-cat="phyto"><video src="assets/phyto-02.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>피톤치드 연무 케어 ②</figcaption></figure>
+      <figure class="sg" data-cat="phyto"><video src="assets/phyto-03.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>피톤치드 연무 케어 ③</figcaption></figure>
+      <figure class="sg" data-cat="phyto"><video src="assets/phyto-04.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>피톤치드 연무 케어 ④</figcaption></figure>
       <figure class="sg" data-cat="bath"><img src="assets/netlify/bath-overview.jpg" alt="청소를 마친 욕실 전경" loading="lazy"><figcaption>욕실 전경</figcaption></figure>
       <figure class="sg" data-cat="bath"><img src="assets/netlify/bath-sink.jpg" alt="청소를 마친 세면대" loading="lazy"><figcaption>세면대</figcaption></figure>
       <figure class="sg" data-cat="bath"><img src="assets/netlify/bath-shower.jpg" alt="청소를 마친 샤워 공간" loading="lazy"><figcaption>샤워 공간</figcaption></figure>
