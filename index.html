@@ -243,7 +243,7 @@
     </p>
     <div class="hero-btns">
       <a href="#quote" class="btn-gold">지금 바로 견적 확인하기</a>
-      <a href="https://pf.kakao.com/_lrHNX/friend" target="_blank" rel="noopener" class="btn-outline">카카오톡 1:1 상담</a>
+      <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="btn-outline">카카오톡 1:1 상담</a>
     </div>
   </div>
 </section>
@@ -418,9 +418,9 @@
         <div class="msg-preview" id="msgPreview"></div>
 
         <div class="cta-stack">
-          <button class="btn-gold cta-full" id="copyBtn">📋 선택 내용 복사하고 카톡 문의하기</button>
+          <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="btn-gold cta-full" style="text-align:center">💬 카카오톡 1:1 채팅으로 바로 문의하기</a>
+          <button class="btn-outline" id="copyBtn">📋 견적 내용 복사</button>
           <a href="tel:01068087830" class="btn-outline" style="text-align:center">📞 전화 문의</a>
-          <a href="https://pf.kakao.com/_lrHNX/friend" target="_blank" rel="noopener" class="btn-outline" style="text-align:center">💬 카톡 바로가기</a>
         </div>
         <div class="toast" id="toast"></div>
       </div>
@@ -509,7 +509,7 @@
   <div class="container">
     <div class="foot-links">
       <a href="tel:01068087830">📞 010-6808-7830</a>
-      <a href="https://pf.kakao.com/_lrHNX/friend" target="_blank" rel="noopener">💬 카카오톡 문의</a>
+      <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener">💬 카카오톡 문의</a>
       <a href="https://www.instagram.com/nadoclean_home/" target="_blank" rel="noopener">📸 인스타그램 @nadoclean_home</a>
       <a href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">📝 네이버 블로그</a>
     </div>
@@ -586,8 +586,8 @@
     const toast = document.getElementById("toast");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => {
-        toast.textContent = "문의 내용이 복사되었어요! 카카오톡으로 이동합니다.";
-        setTimeout(() => window.open("https://pf.kakao.com/_lrHNX/friend", "_blank"), 700);
+        toast.textContent = "선택하신 견적 내용이 복사되었어요!";
+        setTimeout(() => toast.textContent = "", 2400);
       });
     }
   });
