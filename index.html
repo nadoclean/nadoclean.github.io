@@ -142,8 +142,8 @@
   }
 
   /* Before & After */
-  .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-  .ba-card { margin: 0; background: var(--navy-2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .ba-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .ba-card { flex: 1 1 300px; max-width: 344px; margin: 0; background: var(--navy-2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
   .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(208,176,116,0.4); }
   .ba-half { position: relative; aspect-ratio: 1 / 1; }
   .ba-half img { width: 100%; height: 100%; object-fit: cover; display: block; }
