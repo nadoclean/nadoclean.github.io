@@ -129,12 +129,13 @@
     border: 1px solid rgba(208,176,116,0.55);
   }
   .as-badge {
-    flex: none; width: 68px; height: 68px; border-radius: 50%;
-    display: grid; place-items: center; text-align: center; line-height: 1.1;
-    background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 800;
+    flex: none; width: 76px; height: 76px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 800;
+    letter-spacing: 0.02em; white-space: nowrap;
     box-shadow: 0 0 0 4px rgba(208,176,116,0.16);
   }
-  .as-badge b { display: block; font-family: "Noto Serif KR", serif; font-size: 20px; }
+  .as-badge b { font-family: "Noto Serif KR", serif; font-size: 17px; line-height: 1; }
   .as-band h3 { margin: 0 0 4px; font-family: "Noto Serif KR", serif; font-size: 18px; color: var(--gold-bright); }
   .as-band p { margin: 0; font-size: 14px; color: var(--cream); }
   @media (max-width: 520px) {
@@ -159,7 +160,7 @@
 
   /* Space gallery */
   .gal-hero { position: relative; margin-bottom: 18px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
-  .gal-hero img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
+  .gal-hero img { width: 100%; aspect-ratio: 16 / 6; max-height: 330px; object-fit: cover; display: block; }
   .gal-hero span {
     position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 999px;
     background: rgba(7, 19, 39, 0.78); color: var(--gold-bright); border: 1px solid var(--border); font-size: 12px;
