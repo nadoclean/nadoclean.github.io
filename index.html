@@ -675,7 +675,7 @@
         <span class="label">2. 평형 선택</span>
         <div class="tier-grid" id="tierGrid">
           <button class="tier-btn" data-t="u9"><span class="tier-name">9평 이하 (원룸)</span><span class="tier-price">15만원</span></button>
-          <button class="tier-btn active" data-t="r15"><span class="tier-name">1.5룸</span><span class="tier-price">17만원</span></button>
+          <button class="tier-btn active" data-t="r15"><span class="t-name">12평 이하 (1.5룸)</span><span class="t-price">17만원</span></button>
           <button class="tier-btn" data-t="u19"><span class="tier-name">19평 이하 (아파트·빌라·주택)</span><span class="tier-price">24만원</span></button>
           <button class="tier-btn" data-t="p2025"><span class="tier-name">20평 ~ 25평</span><span class="tier-price">29만원</span></button>
           <button class="tier-btn" data-t="p2630"><span class="tier-name">26평 ~ 30평</span><span class="tier-price">34만원</span></button>
@@ -782,7 +782,7 @@
 (function() {
   const TIERS = {
     u9:    { label: "9평 이하 (원룸)", price: 150000 },
-    r15:   { label: "1.5룸", price: 170000 },
+    r15:   { label: "12평 이하 (1.5룸)", price: 170000 },
     u19:   { label: "19평 이하 (아파트·빌라·주택)", price: 240000 },
     p2025: { label: "20평 ~ 25평", price: 290000 },
     p2630: { label: "26평 ~ 30평", price: 340000 },
@@ -823,7 +823,7 @@
     const optLine = optList.length ? `\n• 현장 확인 사항: ${optList.join(", ")} (추가 비용은 현장 판단 후 안내)` : "";
 
     document.getElementById("msgPreview").textContent =
-      `[나도클린 입주청소 문의]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 기본 견적: ${fmt(base)} (예약금 30% ${fmt(dep)})\n• 무료 서비스: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용`;
+      `[나도클린 입주청소 문의]\n• 지역 / 평형: ${regionDisplay} · ${sizeText}${dateLine}${optLine}\n• 기본 견적: ${fmt(base)} (예약금 30% ${fmt(dep)} / 잔금 70% ${fmt(bal)})\n• 무료 서비스: 피톤치드 케어, 고온 스팀 살균, 수전·거울 유리막 코팅, 100% 친환경 세제 사용`;
   }
 
   document.querySelectorAll("#regionChips .chip").forEach(c => {
