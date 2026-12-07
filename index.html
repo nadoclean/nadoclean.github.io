@@ -734,7 +734,6 @@
         <div class="cta-stack">
           <button type="button" id="kakaoReqBtn" class="btn-gold cta-full" style="text-align:center">💬 카카오톡 1:1 채팅으로 견적 요청하기</button>
           <a href="sms:01049915747" id="smsReqBtn" class="btn-outline cta-full" style="text-align:center;border-color:rgba(208,176,116,0.55);color:var(--gold-bright)">📩 문자로 바로 견적 요청하기 (내용 자동 입력)</a>
-          <button class="btn-outline" id="copyBtn">📋 요청 내용 복사</button>
           <a href="tel:01049915747" class="btn-outline" style="text-align:center">📞 010-4991-5747</a>
           <a href="tel:01068087830" class="btn-outline" style="text-align:center">📞 010-6808-7830</a>
         </div>
@@ -930,17 +929,6 @@
   });
   document.getElementById("goKakaoNow").addEventListener("click", () => {
     setTimeout(() => { kakaoModal.style.display = "none"; }, 400);
-  });
-
-  document.getElementById("copyBtn").addEventListener("click", () => {
-    if (!requireRegionDetail()) return;
-    const toast = document.getElementById("toast");
-    copyMsgText(ok => {
-      toast.textContent = ok
-        ? "✅ 복사되었어요! 카카오톡 채팅창에 붙여넣어 보내주세요."
-        : "위 요청 내용을 길게 눌러 복사해 주세요.";
-      setTimeout(() => toast.textContent = "", 2800);
-    });
   });
 
   update();
