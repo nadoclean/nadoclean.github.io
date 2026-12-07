@@ -755,8 +755,9 @@
           <button class="chip" data-o="가전제품">가전제품</button>
         </div>
 
-        <span class="label">4. 희망 청소 날짜</span>
+        <span class="label">4. 희망 청소 날짜 (<span style="color:var(--gold-bright)">필수 선택</span>)</span>
         <input type="date" class="date-input" id="wishDate">
+        <div id="dateErr" style="display:none;color:#ff8a8a;font-size:12.5px;margin-top:6px;font-weight:600;">⚠️ 희망 청소 날짜를 선택해 주세요.</div>
       </div>
 
       <div class="box receipt">
@@ -936,21 +937,35 @@
 
   const regionDetailEl = document.getElementById("regionDetail");
   const regionErrEl = document.getElementById("regionErr");
+  const wishDateEl = document.getElementById("wishDate");
+  const dateErrEl = document.getElementById("dateErr");
 
-  function requireRegionDetail() {
-    if (regionDetailEl.value.trim().length > 0) {
-      regionErrEl.style.display = "none";
-      regionDetailEl.style.borderColor = "";
-      return true;
-    }
-    regionErrEl.style.display = "block";
-    regionDetailEl.style.borderColor = "#ff8a8a";
-    regionDetailEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    regionDetailEl.focus();
+  function requireQuoteInputs() {
     const toast = document.getElementById("toast");
-    toast.textContent = "⚠️ 상세 지역(예: 김포시 구래동)을 먼저 입력해 주세요.";
-    setTimeout(() => toast.textContent = "", 2600);
-    return false;
+    if (regionDetailEl.value.trim().length === 0) {
+      regionErrEl.style.display = "block";
+      regionDetailEl.style.borderColor = "#ff8a8a";
+      regionDetailEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      regionDetailEl.focus();
+      toast.textContent = "⚠️ 상세 지역(예: 김포시 구래동)을 먼저 입력해 주세요.";
+      setTimeout(() => toast.textContent = "", 2600);
+      return false;
+    }
+    regionErrEl.style.display = "none";
+    regionDetailEl.style.borderColor = "";
+
+    if (!wishDateEl.value) {
+      dateErrEl.style.display = "block";
+      wishDateEl.style.borderColor = "#ff8a8a";
+      wishDateEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      wishDateEl.focus();
+      toast.textContent = "⚠️ 희망 청소 날짜를 선택해 주세요.";
+      setTimeout(() => toast.textContent = "", 2600);
+      return false;
+    }
+    dateErrEl.style.display = "none";
+    wishDateEl.style.borderColor = "";
+    return true;
   }
 
   regionDetailEl.addEventListener("input", () => {
@@ -959,16 +974,22 @@
       regionDetailEl.style.borderColor = "";
     }
   });
+  wishDateEl.addEventListener("input", () => {
+    if (wishDateEl.value) {
+      dateErrEl.style.display = "none";
+      wishDateEl.style.borderColor = "";
+    }
+  });
 
   const kakaoModal = document.getElementById("kakaoModal");
   document.getElementById("kakaoReqBtn").addEventListener("click", () => {
-    if (!requireRegionDetail()) return;
+    if (!requireQuoteInputs()) return;
     copyMsgText(() => {
       kakaoModal.style.display = "flex";
     });
   });
   document.getElementById("smsReqBtn").addEventListener("click", e => {
-    if (!requireRegionDetail()) {
+    if (!requireQuoteInputs()) {
       e.preventDefault();
     }
   });
