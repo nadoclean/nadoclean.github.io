@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>예약 확정 안내 | 나도클린 프리미엄 입주청소</title>
+<meta name="description" content="입주·이사청소 예약이 확정된 고객님을 위한 나도클린 안내 페이지 — 방문 시간, 현장 추가 비용 기준, 기본 제외 항목, 구역별 청소 범위, 검수·잔금·1주일 무상 A/S와 일정 변경 안내.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #071327;
+    --navy-2: #0d1f3d;
+    --navy-3: #142b52;
+    --gold: #d0b074;
+    --gold-bright: #ebd29f;
+    --cream: #f4efe6;
+    --muted: #9aa8c2;
+    --border: rgba(208, 176, 116, 0.24);
+    --ok: #5cd69a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: url('assets/emblem-clean.png') center 50% / min(360px, 60vw) no-repeat;
+    opacity: 0.065;
+  }
+  header, section, footer { position: relative; z-index: 1; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 19, 39, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand img { width: 32px; height: 32px; object-fit: contain; }
+  .brand-name { font-family: "Noto Serif KR", serif; font-size: 17px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.01em; }
+  .nav-cta {
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--gold); color: var(--navy);
+    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero { padding: 46px 0 38px; text-align: center; }
+  .seal {
+    width: 74px; height: 74px; margin: 0 auto 16px;
+    border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border: 1px solid rgba(208,176,116,0.7);
+    background: radial-gradient(circle at 50% 35%, rgba(208,176,116,0.2), rgba(7,19,39,0.2) 70%);
+    box-shadow: 0 0 0 5px rgba(208,176,116,0.07);
+    color: var(--gold-bright);
+  }
+  .seal em { font-style: normal; font-size: 9.5px; letter-spacing: 0.18em; color: var(--gold); }
+  .seal b { font-family: "Noto Serif KR", serif; font-size: 16px; line-height: 1.1; }
+  .eyebrow {
+    display: inline-block; padding: 5px 13px; border-radius: 999px;
+    border: 1px solid rgba(208,176,116,0.4); color: var(--gold);
+    font-size: 10.5px; letter-spacing: 0.16em; font-weight: 600;
+    margin-bottom: 15px;
+  }
+  h1 {
+    font-family: "Noto Serif KR", serif;
+    font-size: clamp(24px, 6.4vw, 35px);
+    line-height: 1.4; margin: 0 0 14px;
+  }
+  .gold-text { color: var(--gold-bright); }
+  .hero-sub {
+    margin: 0 auto 10px; max-width: 520px;
+    font-size: 14.5px; color: #dbe2ef;
+  }
+  .hero-lead {
+    margin: 0 auto; max-width: 540px;
+    font-size: 13px; line-height: 1.7; color: var(--muted);
+  }
+  .rule {
+    width: 46px; height: 1px; margin: 24px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Quick jump chips */
+  .jump {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 22px;
+  }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 15px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(13,31,61,0.85);
+    font-size: 12.5px; color: var(--cream);
+  }
+  .jump a i {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+    flex: none;
+  }
+  .jump a span { font-size: 10px; color: var(--gold); letter-spacing: 0.06em; }
+
+  /* Sections */
+  section { padding: 40px 0 6px; scroll-margin-top: 62px; }
+  section + section { border-top: 1px solid rgba(208,176,116,0.1); }
+  .sec-head { margin-bottom: 22px; }
+  .sec-num {
+    font-family: "Noto Serif KR", serif;
+    font-size: 13px; font-weight: 700; color: var(--gold);
+    letter-spacing: 0.22em;
+  }
+  .sec-title {
+    font-family: "Noto Serif KR", serif;
+    font-size: clamp(20px, 4.6vw, 25px);
+    line-height: 1.4; margin: 4px 0 8px;
+  }
+  .sec-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .sec-head::after {
+    content: ""; display: block; width: 34px; height: 2px;
+    margin-top: 16px; background: var(--gold); opacity: 0.75;
+  }
+
+  .box {
+    background: var(--navy-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 18px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 620px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 620px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .box h3 {
+    font-family: "Noto Serif KR", serif;
+    font-size: 15.5px; margin: 0 0 10px; color: var(--gold-bright);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .box h3 .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none;
+  }
+  .box p { margin: 0; font-size: 13px; color: #cfd7e6; }
+  .box p + p { margin-top: 8px; }
+  .box .note {
+    display: block; margin-top: 10px; padding-top: 10px;
+    border-top: 1px dashed rgba(208,176,116,0.22);
+    font-size: 12px; line-height: 1.6; color: #c0ad86;
+  }
+
+  /* Time rows */
+  .time-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 8px 0;
+  }
+  .time-row + .time-row { border-top: 1px solid rgba(154,168,194,0.14); }
+  .time-row span { font-size: 12.5px; color: var(--muted); }
+  .time-row b { font-size: 14px; color: var(--cream); font-weight: 600; letter-spacing: 0.01em; }
+
+  /* Bullet list */
+  ul.ticks { list-style: none; margin: 0; padding: 0; }
+  ul.ticks li {
+    position: relative; padding: 0 0 0 16px;
+    font-size: 13px; color: #cfd7e6; line-height: 1.65;
+  }
+  ul.ticks li + li { margin-top: 7px; }
+  ul.ticks li::before {
+    content: ""; position: absolute; left: 2px; top: 8px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold); opacity: 0.9;
+  }
+  ul.ticks li b { color: var(--cream); font-weight: 600; }
+
+  /* Principle band */
+  .principle {
+    margin-bottom: 14px;
+    border: 1px solid rgba(208,176,116,0.5);
+    background: linear-gradient(120deg, rgba(208,176,116,0.13), rgba(208,176,116,0.02) 60%), var(--navy-2);
+    border-radius: 16px; padding: 18px;
+  }
+  .principle .tag {
+    display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(208,176,116,0.16); color: var(--gold-bright);
+    border: 1px solid rgba(208,176,116,0.35);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .principle h3 {
+    font-family: "Noto Serif KR", serif; font-size: 16px;
+    margin: 0 0 8px; color: var(--gold-bright);
+  }
+  .principle p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--cream); }
+  .principle p b { color: var(--gold-bright); }
+
+  /* Case list (extra cost) */
+  .case-list { display: grid; gap: 8px; }
+  @media (min-width: 720px) { .case-list { grid-template-columns: 1fr 1fr; } }
+  .case {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 11px 13px; border-radius: 12px;
+    background: var(--navy-3); border: 1px solid rgba(208,176,116,0.16);
+  }
+  .case .case-mark {
+    flex: none; width: 22px; height: 22px; margin-top: 1px;
+    object-fit: contain; opacity: 0.92;
+  }
+  .price-card .price-note {
+    margin: 10px 0 0; padding-top: 9px;
+    border-top: 1px dashed rgba(208,176,116,0.2);
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+  }
+  .case p { margin: 0; font-size: 12.8px; line-height: 1.55; color: #d5dcea; }
+  .case p em { font-style: normal; display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Appliance option */
+  .opt-note {
+    display: flex; gap: 11px; align-items: flex-start;
+    padding: 15px 16px; border-radius: 14px;
+    background: linear-gradient(120deg, rgba(208,176,116,0.1), rgba(208,176,116,0.02) 65%), var(--navy-2);
+    border: 1px solid rgba(208,176,116,0.4);
+    margin-bottom: 12px;
+  }
+  .opt-note .k {
+    flex: none; font-size: 10px; font-weight: 700; color: var(--gold);
+    border: 1px solid rgba(208,176,116,0.5); border-radius: 6px;
+    padding: 1px 6px; margin-top: 3px; letter-spacing: 0.04em;
+  }
+  .opt-note p { margin: 0; font-size: 12.8px; line-height: 1.65; color: var(--cream); }
+  .opt-note p b { color: var(--gold-bright); }
+  .opt-note p span { display: block; margin-top: 5px; font-size: 11.8px; color: var(--muted); }
+  .price-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .price-grid { grid-template-columns: 1fr 1fr; } }
+  .price-card {
+    background: var(--navy-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 16px 10px;
+  }
+  .price-card > h3 {
+    font-family: "Noto Serif KR", serif; font-size: 15.5px; margin: 0 0 3px; color: var(--gold-bright);
+  }
+  .price-card > .cap { margin: 0 0 9px; font-size: 11.3px; line-height: 1.5; color: var(--muted); }
+  .price-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 8px 0; font-size: 12.8px;
+  }
+  .price-row + .price-row { border-top: 1px dashed rgba(154,168,194,0.2); }
+  .price-row span { color: #cfd7e6; }
+  .price-row b { flex: none; color: var(--cream); font-weight: 700; font-size: 13px; letter-spacing: 0.01em; }
+  .price-foot {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(154,168,194,0.07); border: 1px dashed rgba(154,168,194,0.25);
+    font-size: 11.6px; line-height: 1.65; color: var(--muted);
+  }
+  .price-foot b { color: #d8c397; }
+
+  /* Exclusions */
+  .excl { display: grid; gap: 10px; }
+  @media (min-width: 720px) { .excl { grid-template-columns: 1fr 1fr; } }
+  .excl .item {
+    padding: 14px 15px; border-radius: 14px;
+    background: linear-gradient(180deg, rgba(154,168,194,0.06), transparent), var(--navy-2);
+    border: 1px solid rgba(154,168,194,0.18);
+  }
+  .excl .item h4 {
+    margin: 0 0 5px; font-size: 13.5px; font-weight: 700; color: var(--cream);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .excl .item h4 .x {
+    flex: none; width: 16px; height: 16px; border-radius: 50%;
+    border: 1px solid rgba(154,168,194,0.5); color: var(--muted);
+    font-size: 9px; line-height: 14px; text-align: center; font-weight: 700;
+  }
+  .excl .item p { margin: 0; font-size: 12.3px; line-height: 1.6; color: var(--muted); }
+
+  /* Scope cards */
+  .scope-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 600px) { .scope-grid { grid-template-columns: 1fr 1fr; } }
+  .scope {
+    background: var(--navy-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 16px 15px;
+  }
+  .scope .num {
+    font-size: 10.5px; font-weight: 700; color: var(--gold);
+    letter-spacing: 0.14em; margin-bottom: 4px;
+  }
+  .scope h3 {
+    font-family: "Noto Serif KR", serif; font-size: 16px; margin: 0 0 8px; color: var(--cream);
+  }
+  .scope p { margin: 0; font-size: 12.3px; line-height: 1.6; color: #c3ccdd; }
+  .scope .win {
+    display: inline-block; margin-top: 9px; padding: 2px 9px; border-radius: 999px;
+    background: rgba(208,176,116,0.14); border: 1px solid rgba(208,176,116,0.4);
+    color: #e2cfa4; font-size: 10.5px; letter-spacing: 0.01em;
+  }
+
+  /* Free badges */
+  .free-wrap { margin-top: 18px; }
+  .free-title {
+    font-size: 12px; color: var(--gold); letter-spacing: 0.1em;
+    font-weight: 700; margin: 0 0 10px;
+  }
+  .free-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .free-grid { grid-template-columns: repeat(3, 1fr); } }
+  .free {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 13px;
+    border: 1px solid rgba(208,176,116,0.3);
+    background: rgba(208,176,116,0.06);
+  }
+  .free b {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(92,214,154,0.16); color: var(--ok);
+    font-size: 11px; line-height: 22px; text-align: center;
+  }
+  .free p { margin: 0; font-size: 12.8px; color: var(--cream); line-height: 1.45; }
+  .free p span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .eco {
+    margin-top: 8px; padding: 10px 14px; border-radius: 13px;
+    border: 1px dashed rgba(208,176,116,0.32);
+    font-size: 12px; color: #cfd7e6; text-align: center;
+  }
+  .eco b { color: var(--gold-bright); }
+
+  /* Steps */
+  .steps { display: grid; gap: 10px; }
+  .step {
+    display: flex; gap: 13px; align-items: flex-start;
+    padding: 15px 15px; border-radius: 14px;
+    background: var(--navy-2); border: 1px solid var(--border);
+  }
+  .step .n {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid rgba(208,176,116,0.6); color: var(--gold-bright);
+    font-family: "Noto Serif KR", serif; font-size: 12.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .step h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--cream); font-weight: 700; }
+  .step p { margin: 0; font-size: 12.4px; line-height: 1.6; color: var(--muted); }
+
+  /* A/S band */
+  .as-band {
+    display: flex; align-items: center; gap: 15px;
+    margin-top: 16px; padding: 18px; border-radius: 16px;
+    background: linear-gradient(120deg, rgba(208,176,116,0.16), rgba(208,176,116,0.03) 62%), var(--navy-2);
+    border: 1px solid rgba(208,176,116,0.55);
+  }
+  .as-badge {
+    flex: none; width: 66px; height: 66px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: var(--gold); color: var(--navy); font-size: 9px; font-weight: 800;
+    letter-spacing: 0.02em; white-space: nowrap;
+    box-shadow: 0 0 0 4px rgba(208,176,116,0.14);
+  }
+  .as-badge b { font-family: "Noto Serif KR", serif; font-size: 15px; line-height: 1; }
+  .as-band h3 { margin: 0 0 4px; font-family: "Noto Serif KR", serif; font-size: 15.5px; color: var(--gold-bright); }
+  .as-band p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--cream); }
+  @media (max-width: 520px) { .as-band { flex-direction: column; text-align: center; gap: 11px; } }
+
+  /* Change / cancel */
+  .policy { margin-top: 16px; }
+  .policy-row {
+    padding: 12px 0;
+  }
+  .policy-row + .policy-row { border-top: 1px solid rgba(154,168,194,0.14); }
+  .policy-row .lbl {
+    display: block; margin-bottom: 3px;
+    font-size: 11.5px; color: var(--gold);
+    font-weight: 700; letter-spacing: 0.02em; line-height: 1.5;
+  }
+  .policy-row p { margin: 0; font-size: 12.8px; line-height: 1.65; color: #cfd7e6; }
+  .policy-row p b { color: var(--cream); }
+
+  /* Contact */
+  .contact {
+    margin-top: 22px; padding: 22px 18px; border-radius: 18px;
+    border: 1px solid rgba(208,176,116,0.4);
+    background: linear-gradient(180deg, rgba(208,176,116,0.09), transparent 55%), var(--navy-2);
+    text-align: center;
+  }
+  .contact h3 {
+    font-family: "Noto Serif KR", serif; font-size: 17px;
+    margin: 0 0 6px; color: var(--gold-bright);
+  }
+  .contact p { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .btns { display: grid; gap: 9px; }
+  .btn {
+    display: block; width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 13.5px; font-weight: 700; text-align: center;
+    border: 1px solid var(--border); background: var(--navy-3); color: var(--cream);
+  }
+  .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn-line { border-color: rgba(208,176,116,0.5); color: var(--gold-bright); background: transparent; white-space: nowrap; font-size: 12.8px; }
+  .btn-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 480px) { .btn-row { grid-template-columns: 1fr 1fr; } }
+  .back {
+    display: block; margin-top: 14px; text-align: center;
+    font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  footer {
+    margin-top: 34px; padding: 26px 0 44px;
+    border-top: 1px solid var(--border);
+    text-align: center; font-size: 11.5px; line-height: 1.8; color: var(--muted);
+  }
+  footer .foot-brand {
+    font-family: "Noto Serif KR", serif; font-size: 14px; color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+  footer p { margin: 0; }
+  footer .fine { margin-top: 10px; opacity: 0.75; }
+  .sig {
+    margin: 34px 0 0; text-align: center;
+    font-family: "Noto Serif KR", serif; font-size: 13px; line-height: 1.7; color: var(--gold-bright);
+    letter-spacing: 0.02em;
+  }
+  .sig span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); font-family: "Noto Sans KR", sans-serif; letter-spacing: 0.08em; }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/emblem-clean.png" alt="나도클린 로고">
+      <span class="brand-name">나도클린</span>
+    </a>
+    <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener" class="nav-cta">💬 카톡 상담</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="seal"><em>NADOCLEAN</em><b>확정</b></div>
+    <span class="eyebrow">NADOCLEAN · RESERVATION GUIDE</span>
+    <h1>예약이 확정되셨습니다<br><span class="gold-text">방문 전 꼭 확인해 주세요</span></h1>
+    <p class="hero-sub">기분 좋은 입주를 위해, 시작 전에 아래 기준만 확인해 주세요.</p>
+    <p class="hero-lead">예약 고객님과 현장에서 오해 없이 기분 좋게 마무리하기 위한 나도클린의 투명한 기준입니다. 가전 내부 청소 옵션 금액과 일정 변경 기준까지 이 한 장에 담았습니다. 읽고 궁금한 점이 있으면 언제든 카톡으로 물어보셔도 됩니다.</p>
+    <div class="rule"></div>
+    <nav class="jump" aria-label="빠른 이동">
+      <a href="#visit"><i></i>투입시간</a>
+      <a href="#extra"><i></i>추가비용</a>
+      <a href="#appliance"><i></i>가전옵션</a>
+      <a href="#exclude"><i></i>제외항목</a>
+      <a href="#scope"><i></i>청소범위</a>
+      <a href="#care"><i></i>A/S·변경</a>
+    </nav>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">방문 시간 및 사전 확인</h2>
+      <p class="sec-desc">당일 헛걸음과 일정 지연이 없도록, 세 가지만 미리 맞춰 두겠습니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="box">
+        <h3><span class="dot"></span>투입 시간</h3>
+        <div class="time-row"><span>오전</span><b>09:00시~</b></div>
+        <div class="time-row"><span>오후</span><b>13:00시~</b></div>
+        <span class="note"><b style="color:var(--gold-bright)">예약일 하루 전날, 방문드릴 직영 팀장님이 먼저 연락드려</b> 일정을 최종 확인합니다.<br>집 오염도와 평수에 따라 작업 소요시간이 변동될 수 있습니다. (4시간~6시간 소요)</span>
+      </div>
+
+      <div class="box">
+        <h3><span class="dot"></span>공실 기준 · 설비 확인</h3>
+        <p>나도클린 입주·이사청소는 짐이 모두 빠진 <b style="color:var(--cream)">빈집(공실)</b> 기준으로 진행합니다.</p>
+        <p>방문 전 <b style="color:var(--cream)">수도·전기·온수</b>가 정상적으로 작동하는지 확인 부탁드립니다.</p>
+        <span class="note">물이나 전기가 들어오지 않으면 작업 자체가 어려워 일정을 다시 잡아야 할 수 있습니다.</span>
+      </div>
+
+      <div class="box">
+        <h3><span class="dot"></span>미리 알려주실 것</h3>
+        <ul class="ticks">
+          <li><b>집 안에 짐이 있는 경우</b> — 가구·가전·생활 짐이 남아 있는 상태</li>
+          <li><b>당일 이삿짐 반입·타 시공</b> — 인테리어 등 일정이 겹치는 경우</li>
+        </ul>
+        <span class="note">작업 순서와 인력이 달라지는 부분이라 예약 후에 알게 되셨어도 바로 카톡 주시면 맞춰 조정해 드립니다.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="extra">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <h2 class="sec-title">현장 추가 비용 안내</h2>
+      <p class="sec-desc">임의로 청구하지 않습니다. 나도클린이 추가 비용을 다루는 방식입니다.</p>
+    </div>
+
+    <div class="principle">
+      <span class="tag">원칙</span>
+      <h3>작업 전에 먼저 말씀드리고, 동의하신 경우에만 진행합니다</h3>
+      <p>기본 평형·구조를 벗어나는 현장 특이사항이 있는 경우에만 발생합니다. <b>현장 팀장이 직접 확인 → 고객님께 안내 → 동의</b> 순서를 지키며, 동의 없이 금액이 붙는 일은 없습니다.</p>
+    </div>
+
+    <div class="case-list">
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>극심한 오염 · 광범위한 곰팡이 · 니코틴 · 백화현상<em>특수 약품이 필요한 경우</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>시트지 · 보양지 · 스티커 · 보호필름 · 바닥매트 제거<em>벗겨내는 작업이 따로 필요한 경우</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>방치된 쓰레기 · 폐기물 정리 요청<em>집 안의 짐을 비우는 작업이 포함되는 경우</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>준공청소 미비<em>심한 분진 · 도배풀 · 백시멘트 등</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>비확장 통베란다 · 특수 구조 · 실제 면적이 예약 평수보다 큰 경우<em>확장형·일반 구조 기준 견적과 달라지는 경우</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>엘리베이터 없는 3층 이상 양중<em>계단 운반이 필요한 경우</em></p></div>
+      <div class="case"><img src="assets/emblem-clean.png" alt="" class="case-mark"><p>가전제품 · 추가 옵션 가구 내부 청소<em>냉장고 · 세탁기 · 에어컨 등 — 옵션 금액은 아래 03번에 정리했습니다</em></p></div>
+    </div>
+
+    <div class="box" style="margin-top:12px">
+      <p>모든 현장에서 발생하는 것은 아닙니다. 대부분은 예약 시 안내드린 기본 범위 안에서 마무리되고, 해당되는 부분이 있을 때만 위 기준으로 말씀드립니다.</p>
+      <span class="note">가전 내부 청소를 원하시면 기종과 대수를 예약 시 알려주세요. 아래 03번에 옵션 금액을 미리 정리해 두었습니다.</span>
+    </div>
+  </div>
+</section>
+
+<section id="appliance">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">가전 내부 청소 옵션</h2>
+      <p class="sec-desc">내부 청소까지 원하실 때만 아래 금액으로 추가 진행합니다.</p>
+    </div>
+
+    <div class="opt-note">
+      <span class="k">안내</span>
+      <p>가전 내부 청소는 <b>희망하시는 경우에만</b> 추가 옵션으로 진행합니다. 탈거 가능한 부품을 분리해 친환경 세제로 세척하고 고온 스팀으로 마무리합니다.
+        <span>오염도가 심한 경우에는 작업 전에 현장에서 추가 금액을 먼저 안내드리고, 동의하신 경우에만 진행합니다.</span>
+      </p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>냉장고</h3>
+        <p class="cap">탈거 가능한 부품 분리 세척 후 스팀 살균</p>
+        <div class="price-row"><span>스탠드형 (소형)</span><b>20,000원</b></div>
+        <div class="price-row"><span>스탠드형 (대형)</span><b>30,000원</b></div>
+        <div class="price-row"><span>양문형 (소형)</span><b>40,000원</b></div>
+        <div class="price-row"><span>양문형 (대형)</span><b>50,000원</b></div>
+        <p class="price-note">※ 오염도에 따라 안내드린 금액에서 변동될 수 있습니다.</p>
+      </div>
+
+      <div class="price-card">
+        <h3>세탁기 · 건조기</h3>
+        <p class="cap">세제 투입구 · 잔여물 클리닝 · 고무 패킹 세척</p>
+        <div class="price-row"><span>기종 무관 · 1대당</span><b>20,000원</b></div>
+        <p class="price-note">※ 오염도에 따라 안내드린 금액에서 변동될 수 있습니다.</p>
+      </div>
+
+      <div class="price-card">
+        <h3>전자렌지 · 오븐 · 식기세척기</h3>
+        <p class="cap">분리 가능한 부품 세척 후 내부 찌든 때 제거</p>
+        <div class="price-row"><span>전자렌지 · 1대당</span><b>20,000원</b></div>
+        <div class="price-row"><span>오븐 · 1대당</span><b>30,000원</b></div>
+        <div class="price-row"><span>식기세척기 · 1대당</span><b>30,000원</b></div>
+        <p class="price-note">※ 오염도에 따라 안내드린 금액에서 변동될 수 있습니다.</p>
+      </div>
+
+      <div class="price-card">
+        <h3>에어컨</h3>
+        <p class="cap">필터 탈거 · 손이 닿는 외·내관까지 스팀 케어</p>
+        <div class="price-row"><span>시스템 에어컨</span><b>20,000원</b></div>
+        <div class="price-row"><span>벽걸이</span><b>20,000원</b></div>
+        <div class="price-row"><span>스탠드형</span><b>30,000원</b></div>
+        <p class="price-note">※ 오염도에 따라 안내드린 금액에서 변동될 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="price-foot">
+      <b>에어컨 완전 분해 세척</b>은 기종과 설치 환경에 따라 별도로 안내드립니다 — 카카오톡으로 문의해 주세요.<br>
+      <b>TV · 전기레인지 등 기타 가전</b>은 예약 시 말씀해 주시면 현장에서 상태를 확인한 뒤 금액을 안내드립니다.
+    </div>
+  </div>
+</section>
+
+<section id="exclude">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">기본 청소 제외 항목</h2>
+      <p class="sec-desc">기본 견적에 포함되지 않는 네 가지입니다. 고객님의 집과 작업자의 안전이 먼저라서 생긴 기준입니다.</p>
+    </div>
+
+    <div class="excl">
+      <div class="item">
+        <h4><span class="x">✕</span>외창 · 이중창 바깥면 · 외부 테라스</h4>
+        <p>집 밖에서 안쪽을 바라보는 면과 몸을 내밀어야 하는 고소·외부 작업은 안전상 진행하지 않습니다. 실내에서 닦을 수 있는 내창과 창틀은 기본 범위에 포함됩니다.</p>
+      </div>
+      <div class="item">
+        <h4><span class="x">✕</span>주방 후드 내부 모터 · 배선 구역</h4>
+        <p>감전과 고장 위험이 있어 내부 기계부는 건드리지 않습니다. 대신 탈거 가능한 필터와 겉면은 분리 세척해 드립니다.</p>
+      </div>
+      <div class="item">
+        <h4><span class="x">✕</span>복층 고소 구역 · 개별 구매·설치 가구</h4>
+        <p>복층의 높은 구역은 구조에 따라 작업이 어려울 수 있고, 준공 기본 옵션 외에 따로 구매·설치한 가구는 청소 범위에 포함되지 않습니다.</p>
+      </div>
+      <div class="item">
+        <h4><span class="x">✕</span>타일 · 실리콘 깊숙이 착색된 묵은 곰팡이 · 변색</h4>
+        <p>최대한 완화될 수 있도록 작업하지만, 소재 자체에 배어든 부분은 완전 복원이 어려울 수 있습니다. 작업 전 상태를 함께 확인하고 진행합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <h2 class="sec-title">구역별 기본 청소 범위</h2>
+      <p class="sec-desc">여섯 구역을 같은 기준으로 진행하고, 무료 혜택 세 가지를 기본 포함합니다.</p>
+    </div>
+
+    <div class="scope-grid">
+      <div class="scope">
+        <div class="num">01 · LIVING</div>
+        <h3>거실</h3>
+        <p>창문 · 창틀 · 천장 · 몰딩 · 벽면 · 조명 · 바닥</p>
+        <span class="win">창문은 내창만 진행</span>
+      </div>
+      <div class="scope">
+        <div class="num">02 · KITCHEN</div>
+        <h3>주방</h3>
+        <p>수납장 상·하부 · 걸레받이 · 싱크대 · 선반 · 후드 · 타일</p>
+      </div>
+      <div class="scope">
+        <div class="num">03 · BATH</div>
+        <h3>화장실</h3>
+        <p>세면대 · 변기 · 타일 · 줄눈 · 거울 · 배수구 · 환풍기 · 수납장</p>
+      </div>
+      <div class="scope">
+        <div class="num">04 · ROOM</div>
+        <h3>방</h3>
+        <p>천장 · 몰딩 · 창문 · 창틀 · 벽면 · 조명 · 바닥 · 붙박이장 내부</p>
+        <span class="win">창문은 내창만 진행</span>
+      </div>
+      <div class="scope">
+        <div class="num">05 · ENTRANCE</div>
+        <h3>현관</h3>
+        <p>바닥 타일 · 줄눈 · 신발장 · 중문 · 문틀</p>
+      </div>
+      <div class="scope">
+        <div class="num">06 · BALCONY</div>
+        <h3>베란다</h3>
+        <p>바닥 · 창틀 · 창문 · 벽면 · 배수구</p>
+        <span class="win">창문은 내창만 진행</span>
+      </div>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <p style="font-size:12.3px;color:var(--muted)">(※ 창문은 집 안에서 밖을 바라보는 <b style="color:#d8c397">내창</b>만 진행하고, 집 밖에서 안쪽을 바라보는 <b style="color:#d8c397">외창</b>은 제외됩니다.)</p>
+    </div>
+
+    <div class="free-wrap">
+      <p class="free-title">모든 현장에 함께하는 무료 혜택 3종</p>
+      <div class="free-grid">
+        <div class="free"><b>✓</b><p>피톤치드 케어<span>새집 냄새 · 잔여 먼지 케어</span></p></div>
+        <div class="free"><b>✓</b><p>고온 스팀 살균<span>싱크대 · 욕실 · 배수구</span></p></div>
+        <div class="free"><b>✓</b><p>수전 · 거울 유리막 코팅<span>물때가 덜 끼도록 마무리</span></p></div>
+      </div>
+      <div class="eco">세제는 <b>100% 친환경 세제</b>만 사용합니다 · 아이와 반려동물이 있는 집도 안심하고 입주하세요.</div>
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <h2 class="sec-title">검수 · 잔금 · 1주일 무상 A/S</h2>
+      <p class="sec-desc">작업이 끝난 뒤의 순서와, 일정을 바꾸셔야 할 때의 기준입니다.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div>
+          <h4>작업 전·후 사진 실시간 전송 &amp; 완료 검수</h4>
+          <p>나도클린은 작업 전·후 사진을 <b style="color:var(--gold-bright)">실시간으로 고객님께 전송</b>해 드립니다. 현장에 계시지 않아도 진행 상황을 투명하게 확인하실 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div>
+          <h4>확인 후 잔금 70% 결제</h4>
+          <p>검수를 마치고 만족하신 뒤에 잔금 70%를 결제해 주시면 작업이 끝납니다. 예약금 30%는 예약 시 안내드린 대로입니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div>
+          <h4>1주일 이내 무상 A/S</h4>
+          <p>작업 후 1주일 안에 아쉬운 부분은 무상으로 다시 방문해 드립니다. 사진과 함께 알려주시면 빠르게 확인합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="as-band">
+      <div class="as-badge"><b>1주일</b>무상 A/S</div>
+      <div>
+        <h3>작업 후 1주일 이내 무상 A/S 보장</h3>
+        <p>1주일이 지난 뒤에는 A/S 접수가 어려운 점 양해 부탁드립니다. 입주 후 발견하신 부분은 기간 안에 꼭 알려주세요.</p>
+      </div>
+    </div>
+
+    <div class="box policy">
+      <h3><span class="dot"></span>일정 변경 · 취소 안내</h3>
+      <div class="policy-row">
+        <div class="lbl">예약일 3일 전까지</div>
+        <p><b>무료로 변경·취소</b>하실 수 있습니다. 카톡이나 대표번호로 알려주시면 바로 처리해 드립니다.</p>
+      </div>
+      <div class="policy-row">
+        <div class="lbl">예약일 2일 전 ~ 당일</div>
+        <p>인력과 일정이 이미 확정되어 있어 <b>총 금액의 10%</b>가 부과됩니다.</p>
+      </div>
+      <div class="policy-row">
+        <div class="lbl">당일 시간 변경</div>
+        <p>당일 오전·오후 <b>시간대 변경</b> 요청 시 <b>총 금액의 30%</b>가 부과됩니다.</p>
+      </div>
+      <span class="note">이사·입주 일정이 밀리거나 당겨지면 최대한 빨리 알려주세요. 가능한 범위에서 다른 날짜로 맞춰 드리겠습니다.</span>
+    </div>
+
+    <p class="sig">약속한 기준을 그대로 지키는 것이<br>가장 좋은 서비스라고 생각합니다.<span>NADOCLEAN</span></p>
+
+    <div class="contact" id="contact">
+      <h3>궁금한 점이 있으신가요?</h3>
+      <p>예약 변경 · 추가 비용 · A/S 모두 카카오톡으로 편하게 말씀해 주세요.<br>확인하는 대로 바로 답변드립니다.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+        <div class="btn-row">
+          <a class="btn btn-line" href="tel:01068087830">📞 010-6808-7830</a>
+          <a class="btn btn-line" href="tel:01049915747">📞 010-4991-5747</a>
+        </div>
+        <a class="btn" href="index.html">나도클린 홈페이지로 돌아가기</a>
+      </div>
+      <a class="back" href="#top">↑ 맨 위로</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-brand">나도클린</div>
+    <p>서울 · 경기 · 인천 수도권 전 지역 및 전국 프리미엄 입주청소</p>
+    <p class="fine">상호 나도클린 · 대표 문찬주 · 사업자등록번호 843-02-04256<br>주소 경기도 김포시 김포대로926번길 88-27<br>대표번호 010-4991-5747 · 010-6808-7830</p>
+    <p class="fine">이 페이지는 예약이 확정된 고객님께 보내드리는 안내 전용 페이지입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
