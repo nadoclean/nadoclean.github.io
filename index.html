@@ -368,6 +368,22 @@
   .rv-card-body { margin: 0; font-size: 14px; color: #dbe2ef; white-space: pre-wrap; word-break: break-word; }
   .rv-card-date { margin-top: 8px; font-size: 12px; color: var(--muted); }
   .rv-empty { text-align: center; color: var(--muted); font-size: 13.5px; padding: 22px; border: 1px dashed var(--border); border-radius: 16px; }
+  /* 후기 더보기 (페이지네이션) */
+  .rv-more-wrap { max-width: 780px; margin: 0 auto 18px; text-align: center; }
+  .rv-more-wrap[hidden] { display: none; }
+  .rv-more-btn {
+    width: 100%; padding: 15px 18px; border-radius: 14px;
+    background: linear-gradient(180deg, rgba(208,176,116,0.11), rgba(208,176,116,0.02)), var(--navy-2);
+    border: 1px solid rgba(208,176,116,0.62); color: var(--gold-bright);
+    font-family: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px;
+    cursor: pointer; transition: background .18s, border-color .18s, color .18s;
+  }
+  .rv-more-btn:hover, .rv-more-btn:focus-visible {
+    background: var(--gold); border-color: var(--gold); color: var(--navy); outline: none;
+  }
+  .rv-more-arrow { display: inline-block; margin-left: 7px; transition: transform .18s; }
+  .rv-more-btn.is-open .rv-more-arrow { transform: rotate(180deg); }
+  .rv-more-count { margin-top: 9px; font-size: 12px; color: var(--muted); letter-spacing: 0.2px; }
   .rv-form-card { background: var(--navy-2); border: 1px solid var(--border); border-radius: 18px; padding: 22px; max-width: 780px; margin: 0 auto; }
   .rv-form-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
   .rv-form-head strong { font-family: "Noto Serif KR", serif; font-size: 18px; color: var(--cream); }
@@ -885,6 +901,13 @@
       <div class="rv-empty">후기를 불러오는 중입니다…</div>
     </div>
 
+    <div class="rv-more-wrap" id="rvMoreWrap" hidden>
+      <button type="button" class="rv-more-btn" id="rvMoreBtn" aria-controls="rvList" aria-expanded="false">
+        후기 더보기<span class="rv-more-arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="rv-more-count" id="rvMoreCount"></div>
+    </div>
+
     <div class="rv-form-card" id="rvFormCard">
       <div class="rv-form-head">
         <strong>리뷰 남기기</strong>
@@ -1173,6 +1196,14 @@
   const countEl = document.getElementById("rvCount");
   const starsBigEl = document.getElementById("rvStarsBig");
   const msgEl = document.getElementById("rvMsg");
+  const moreWrap = document.getElementById("rvMoreWrap");
+  const moreBtn = document.getElementById("rvMoreBtn");
+  const moreCountEl = document.getElementById("rvMoreCount");
+
+  /* 페이지네이션: 처음 4개 표시, 더보기마다 4개씩 추가(모두 펼치면 접기) */
+  const PAGE_SIZE = 4;
+  let allRows = [];
+  let shownCount = PAGE_SIZE;
 
   let rating = 5;
 
@@ -1226,12 +1257,14 @@
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
       const rows = await res.json();
+      shownCount = PAGE_SIZE;   /* 새로 불러올 때는 항상 최신 4건부터 */
       renderSummary(rows);
       renderList(rows);
     } catch (e) {
       avgEl.textContent = "–";
       countEl.textContent = "후기를 불러오지 못했습니다";
       starsBigEl.textContent = starText(0, 5);
+      moreWrap.hidden = true;
       listEl.replaceChildren(el("div", "rv-empty", "후기를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
     }
   }
@@ -1251,12 +1284,19 @@
   }
 
   function renderList(rows) {
+    allRows = rows;
     if (!rows.length) {
       listEl.replaceChildren(el("div", "rv-empty", "아직 등록된 후기가 없습니다. 시공을 받으신 고객님이라면 첫 후기를 남겨 주세요."));
+      updateMore();
       return;
     }
+    renderVisible();
+  }
+
+  /* 현재 shownCount 만큼만 그리기 (최신순 앞에서부터) */
+  function renderVisible() {
     const frag = document.createDocumentFragment();
-    rows.forEach(r => {
+    allRows.slice(0, shownCount).forEach(r => {
       const card = el("article", "rv-card");
       const top = el("div", "rv-card-top");
       const nameWrap = el("div", "rv-card-name", maskName(r.author_name));
@@ -1269,7 +1309,39 @@
       frag.appendChild(card);
     });
     listEl.replaceChildren(frag);
+    updateMore();
   }
+
+  /* 더보기 버튼 상태 갱신 */
+  function updateMore() {
+    const total = allRows.length;
+    if (total <= PAGE_SIZE) { moreWrap.hidden = true; return; }
+    moreWrap.hidden = false;
+    const open = shownCount >= total;
+    moreBtn.classList.toggle("is-open", open);
+    moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    moreBtn.replaceChildren(
+      document.createTextNode(open ? "후기 접기" : "후기 더보기 (+" + (total - shownCount) + "건)"),
+      el("span", "rv-more-arrow", "▾")
+    );
+    moreBtn.lastChild.setAttribute("aria-hidden", "true");
+    moreCountEl.textContent = open
+      ? total + "건 전체 표시"
+      : total + "건 중 " + shownCount + "건 표시";
+  }
+
+  moreBtn.addEventListener("click", () => {
+    const total = allRows.length;
+    if (!total) return;
+    if (shownCount >= total) {
+      shownCount = PAGE_SIZE;
+      renderVisible();
+      listEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      shownCount = Math.min(total, shownCount + PAGE_SIZE);
+      renderVisible();
+    }
+  });
 
   /* 별점 선택 */
   const starBtns = Array.from(document.querySelectorAll("#rvStarsInput button"));
@@ -1321,6 +1393,8 @@
         document.getElementById("rvCode").value = "";
         document.getElementById("rvContent").value = "";
         await loadReviews();
+        /* 새 후기가 맨 위에 붙었으니 목록 상단으로 자연스럽게 이동 */
+        listEl.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         setMsg(msgEl, (data && data.error) || "후기 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.", "err");
       }
