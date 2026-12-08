@@ -911,7 +911,7 @@
       </div>
       <div class="rv-rating-label" id="rvRatingLabel">5점 선택됨</div>
       <div class="rv-grid">
-        <input type="text" id="rvName" placeholder="성함 (예: 김*현)" maxlength="20" autocomplete="name">
+        <input type="text" id="rvName" placeholder="성함 (예: 홍길동)" maxlength="20" autocomplete="name">
         <input type="text" id="rvRegion" placeholder="지역·평형 (예: 김포 24평)" maxlength="40">
         <input type="text" id="rvPhone" placeholder="휴대폰 뒷4자리 (인증용)" maxlength="4" inputmode="numeric">
         <input type="text" id="rvCode" placeholder="고객 확인코드 (필수)" maxlength="20" autocomplete="off">
@@ -1217,6 +1217,18 @@
     node.textContent = text || "";
     node.className = "rv-msg" + (kind ? " " + kind : "");
   }
+
+  /* 공개 후기 목록용 이름 마스킹: 이윤호 → 이*호 고객님, 김철 → 김* 고객님 */
+  function maskName(raw) {
+    const name = String(raw || "").replace(/\s+/g, "");
+    if (!name) return "고객님";
+    if (name.indexOf("*") >= 0) {
+      return name.endsWith("고객님") ? name : name + " 고객님";
+    }
+    if (name.length === 1) return name + " 고객님";
+    if (name.length === 2) return name[0] + "* 고객님";
+    return name[0] + "*".repeat(name.length - 2) + name[name.length - 1] + " 고객님";
+  }
   function el(tag, cls, text) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -1272,7 +1284,7 @@
     rows.forEach(r => {
       const card = el("article", "rv-card");
       const top = el("div", "rv-card-top");
-      const nameWrap = el("div", "rv-card-name", (r.author_name || "고객") + " 고객님");
+      const nameWrap = el("div", "rv-card-name", maskName(r.author_name));
       if (r.region_info) nameWrap.appendChild(el("span", "rv-card-meta", " · " + r.region_info));
       top.appendChild(nameWrap);
       top.appendChild(el("span", "rv-card-stars", starText(Number(r.rating) || 0, 5)));
@@ -1375,7 +1387,8 @@
     rows.forEach(r => {
       const box = el("div", "rv-admin-item" + (r.is_visible ? "" : " is-hidden"));
       const top = el("div", "rv-admin-item-top");
-      top.appendChild(el("strong", null, "#" + r.id + " " + (r.author_name || "") + " · " + starText(Number(r.rating) || 0, 5)));
+      top.appendChild(el("strong", null, "#" + r.id + " " + (r.author_name || "") +
+        (r.phone_last4 ? " (뒷자리 " + r.phone_last4 + ")" : "") + " · " + starText(Number(r.rating) || 0, 5)));
       top.appendChild(el("span", null, (r.is_visible ? "공개중" : "숨김") + " · " + fmtDate(r.created_at)));
       box.appendChild(top);
       box.appendChild(el("div", "rv-admin-item-body",
