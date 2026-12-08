@@ -1220,10 +1220,12 @@
 
   /* 공개 후기 목록용 이름 마스킹: 이윤호 → 이*호 고객님, 김철 → 김* 고객님 */
   function maskName(raw) {
-    const name = String(raw || "").replace(/\s+/g, "");
+    const original = String(raw || "").replace(/\s+/g, " ").trim();
+    const name = original.replace(/\s+/g, "");
     if (!name) return "고객님";
     if (name.indexOf("*") >= 0) {
-      return name.endsWith("고객님") ? name : name + " 고객님";
+      const base = original.replace(/\s*고객님$/, "").trim();
+      return base && base !== "고객님" ? base + " 고객님" : "고객님";
     }
     if (name.length === 1) return name + " 고객님";
     if (name.length === 2) return name[0] + "* 고객님";
