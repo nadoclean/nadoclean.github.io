@@ -390,18 +390,6 @@
   .rv-msg:empty { display: none; }
   .rv-msg.err { color: #ff8a8a; }
   .rv-msg.ok { color: var(--ok); }
-  .rv-admin-toggle { display: block; margin: 18px auto 0; background: none; border: 0; color: var(--muted); font-size: 12.5px; cursor: pointer; }
-  .rv-admin { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .rv-admin-row { display: flex; gap: 8px; }
-  .rv-admin-row input { flex: 1; }
-  .rv-admin-row .btn-outline { padding: 12px 18px; font-size: 14px; white-space: nowrap; }
-  .rv-admin-item { background: var(--navy); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
-  .rv-admin-item.is-hidden { opacity: 0.55; }
-  .rv-admin-item-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; }
-  .rv-admin-item-body { margin: 6px 0 10px; font-size: 13px; color: #dbe2ef; white-space: pre-wrap; word-break: break-word; }
-  .rv-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .rv-admin-actions button { padding: 8px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--navy-2); color: var(--cream); }
-  .rv-admin-actions button.danger { border-color: rgba(255,107,107,0.6); color: #ff9b9b; }
 
   footer {
     padding: 40px 0 60px; border-top: 1px solid var(--border);
@@ -920,16 +908,6 @@
       <p class="rv-note">휴대폰 뒷4자리는 예약 확인용으로만 쓰이고 홈페이지에 공개되지 않습니다.</p>
       <button type="button" class="btn-gold rv-submit" id="rvSubmit">후기 등록하기</button>
       <div class="rv-msg" id="rvMsg"></div>
-
-      <button type="button" class="rv-admin-toggle" id="rvAdminToggle">🔒 관리자 후기 관리 (숨김·삭제)</button>
-      <div class="rv-admin" id="rvAdmin" hidden>
-        <div class="rv-admin-row">
-          <input type="password" id="rvAdminPw" placeholder="관리자 비밀번호" autocomplete="current-password">
-          <button type="button" class="btn-outline" id="rvAdminLogin">확인</button>
-        </div>
-        <div class="rv-msg" id="rvAdminMsg"></div>
-        <div id="rvAdminList"></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1195,13 +1173,8 @@
   const countEl = document.getElementById("rvCount");
   const starsBigEl = document.getElementById("rvStarsBig");
   const msgEl = document.getElementById("rvMsg");
-  const adminMsgEl = document.getElementById("rvAdminMsg");
-  const adminListEl = document.getElementById("rvAdminList");
-  const adminPanel = document.getElementById("rvAdmin");
-  const adminPwEl = document.getElementById("rvAdminPw");
 
   let rating = 5;
-  let adminPw = "";
 
   function starText(n, total) {
     const full = Math.max(0, Math.min(total, n));
@@ -1348,7 +1321,6 @@
         document.getElementById("rvCode").value = "";
         document.getElementById("rvContent").value = "";
         await loadReviews();
-        if (adminPw) refreshAdmin();
       } else {
         setMsg(msgEl, (data && data.error) || "후기 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.", "err");
       }
@@ -1360,88 +1332,6 @@
     }
   }
   document.getElementById("rvSubmit").addEventListener("click", submitReview);
-
-  /* 관리자 후기 관리 */
-  document.getElementById("rvAdminToggle").addEventListener("click", () => {
-    adminPanel.hidden = !adminPanel.hidden;
-    if (!adminPanel.hidden) adminPwEl.focus();
-  });
-
-  async function refreshAdmin() {
-    if (!adminPw) return;
-    const data = await rpc("admin_list_reviews", { p_admin_pw: adminPw });
-    if (!data || !data.ok) {
-      adminPw = "";
-      adminListEl.replaceChildren();
-      setMsg(adminMsgEl, (data && data.error) || "관리자 인증이 끝났습니다. 다시 입력해 주세요.", "err");
-      return;
-    }
-    setMsg(adminMsgEl, "관리자 모드 · 전체 후기 " + data.reviews.length + "건", "ok");
-    renderAdmin(data.reviews);
-  }
-
-  function renderAdmin(rows) {
-    if (!rows.length) {
-      adminListEl.replaceChildren(el("div", "rv-empty", "등록된 후기가 없습니다."));
-      return;
-    }
-    const frag = document.createDocumentFragment();
-    rows.forEach(r => {
-      const box = el("div", "rv-admin-item" + (r.is_visible ? "" : " is-hidden"));
-      const top = el("div", "rv-admin-item-top");
-      top.appendChild(el("strong", null, "#" + r.id + " " + (r.author_name || "") +
-        (r.phone_last4 ? " (뒷자리 " + r.phone_last4 + ")" : "") + " · " + starText(Number(r.rating) || 0, 5)));
-      top.appendChild(el("span", null, (r.is_visible ? "공개중" : "숨김") + " · " + fmtDate(r.created_at)));
-      box.appendChild(top);
-      box.appendChild(el("div", "rv-admin-item-body",
-        (r.region_info || "") + " · 뒷4자리 " + (r.phone_last4 || "") + "\n" + (r.content || "")));
-
-      const acts = el("div", "rv-admin-actions");
-      const toggleBtn = el("button", null, r.is_visible ? "숨기기" : "다시 보이기");
-      toggleBtn.type = "button";
-      toggleBtn.addEventListener("click", async () => {
-        toggleBtn.disabled = true;
-        const d = await rpc("admin_toggle_review", { p_id: r.id, p_visible: !r.is_visible, p_admin_pw: adminPw });
-        if (!d || !d.ok) alert((d && d.error) || "처리하지 못했습니다.");
-        await refreshAdmin();
-        await loadReviews();
-      });
-      const delBtn = el("button", "danger", "완전 삭제");
-      delBtn.type = "button";
-      delBtn.addEventListener("click", async () => {
-        if (!confirm("#" + r.id + " " + (r.author_name || "") + " 고객님 후기를 완전히 삭제할까요? 되돌릴 수 없습니다.")) return;
-        delBtn.disabled = true;
-        const d = await rpc("admin_delete_review", { p_id: r.id, p_admin_pw: adminPw });
-        if (!d || !d.ok) alert((d && d.error) || "삭제하지 못했습니다.");
-        await refreshAdmin();
-        await loadReviews();
-      });
-      acts.appendChild(toggleBtn);
-      acts.appendChild(delBtn);
-      box.appendChild(acts);
-      frag.appendChild(box);
-    });
-    adminListEl.replaceChildren(frag);
-  }
-
-  document.getElementById("rvAdminLogin").addEventListener("click", async () => {
-    const pw = adminPwEl.value.trim();
-    if (!pw) return setMsg(adminMsgEl, "관리자 비밀번호를 입력해 주세요.", "err");
-    setMsg(adminMsgEl, "확인 중…");
-    const data = await rpc("admin_list_reviews", { p_admin_pw: pw });
-    if (data && data.ok) {
-      adminPw = pw;
-      setMsg(adminMsgEl, "관리자 모드 · 전체 후기 " + data.reviews.length + "건", "ok");
-      renderAdmin(data.reviews);
-    } else {
-      adminPw = "";
-      adminListEl.replaceChildren();
-      setMsg(adminMsgEl, (data && data.error) || "비밀번호가 올바르지 않습니다.", "err");
-    }
-  });
-  adminPwEl.addEventListener("keydown", e => {
-    if (e.key === "Enter") document.getElementById("rvAdminLogin").click();
-  });
 
   loadReviews();
 })();
