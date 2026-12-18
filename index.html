@@ -1252,7 +1252,7 @@
   async function loadReviews() {
     try {
       const res = await fetch(
-        SUPA_URL + "/rest/v1/public_reviews?select=id,created_at,author_name,region_info,rating,content&order=created_at.desc,id.desc&limit=50",
+        SUPA_URL + "/rest/v1/public_reviews?select=id,created_at,author_name,region_info,rating,content&order=created_at.desc,id.desc&limit=100",
         { headers: HDRS }
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
