@@ -413,6 +413,47 @@
   }
   .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
   .foot-links a { color: var(--gold-bright); font-weight: 600; }
+
+  /* Official Channels */
+  .ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ch-card {
+    position: relative; display: flex; flex-direction: column; gap: 14px;
+    padding: 24px 22px 18px; overflow: hidden; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(208,176,116,0.08), rgba(208,176,116,0) 58%), var(--navy-2);
+    border: 1px solid var(--border);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .ch-card::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    transform: scaleX(0); transform-origin: left; transition: transform .28s ease;
+  }
+  .ch-card:hover, .ch-card:focus-visible {
+    transform: translateY(-3px); border-color: rgba(208,176,116,0.62);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.28); outline: none;
+  }
+  .ch-card:hover::after, .ch-card:focus-visible::after { transform: scaleX(1); }
+  .ch-top { display: flex; align-items: center; gap: 12px; }
+  .ch-icon {
+    flex: none; width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(208,176,116,0.12); border: 1px solid rgba(208,176,116,0.38);
+    color: var(--gold-bright);
+  }
+  .ch-icon svg { width: 22px; height: 22px; display: block; }
+  .ch-name { font-family: "Noto Serif KR", serif; font-size: 19px; font-weight: 700; color: var(--cream); line-height: 1.3; }
+  .ch-desc { margin: 0; font-size: 14px; color: var(--muted); word-break: keep-all; flex: 1; }
+  .ch-go {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; border-top: 1px solid rgba(208,176,116,0.18);
+    font-size: 13px; font-weight: 700; color: var(--gold);
+  }
+  .ch-arrow { display: inline-block; transition: transform .2s ease; }
+  .ch-card:hover .ch-arrow, .ch-card:focus-visible .ch-arrow { transform: translate(2px, -2px); }
+  @media (max-width: 720px) {
+    .ch-grid { grid-template-columns: 1fr; gap: 12px; }
+    .ch-card { padding: 20px 18px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -966,6 +1007,42 @@
   </div>
 </section>
 
+<section id="channels">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">OFFICIAL CHANNELS</div>
+      <h2 class="sec-title">나도클린 공식 채널</h2>
+      <p class="sec-desc">현장의 생생한 시공 후기와 영상을 공식 채널에서 만나보세요.</p>
+    </div>
+    <div class="ch-grid">
+      <a class="ch-card" href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">
+        <div class="ch-top">
+          <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h6"/></svg></span>
+          <span class="ch-name">네이버 블로그</span>
+        </div>
+        <p class="ch-desc">현장 시공 후기 · 체크리스트</p>
+        <span class="ch-go">바로가기 <span class="ch-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ch-card" href="https://www.instagram.com/nadoclean_home/" target="_blank" rel="noopener">
+        <div class="ch-top">
+          <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ch-name">인스타그램</span>
+        </div>
+        <p class="ch-desc">@nadoclean_home · 릴스 · 전후 사진</p>
+        <span class="ch-go">바로가기 <span class="ch-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ch-card" href="https://www.youtube.com/channel/UChfKdpWWyL-VmyoH6FkmusQ" target="_blank" rel="noopener">
+        <div class="ch-top">
+          <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ch-name">유튜브</span>
+        </div>
+        <p class="ch-desc">@나도클린청소업체 · 시공 영상</p>
+        <span class="ch-go">바로가기 <span class="ch-arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <div class="foot-links">
@@ -974,6 +1051,7 @@
       <a href="https://pf.kakao.com/_lrHNX/chat" target="_blank" rel="noopener">💬 카카오톡 문의</a>
       <a href="https://www.instagram.com/nadoclean_home/" target="_blank" rel="noopener">📸 인스타그램 @nadoclean_home</a>
       <a href="https://blog.naver.com/nadoclean_official" target="_blank" rel="noopener">📝 네이버 블로그</a>
+      <a href="https://www.youtube.com/channel/UChfKdpWWyL-VmyoH6FkmusQ" target="_blank" rel="noopener">▶️ 유튜브 @나도클린청소업체</a>
     </div>
     <div>나도클린 · 서울·경기·인천 수도권 전 지역 및 전국 프리미엄 입주청소 전문</div>
     <div style="margin-top:8px;font-size:12px;opacity:.75">상호 나도클린 · 대표 문찬주 · 사업자등록번호 843-02-04256<br>주소 경기도 김포시 김포대로926번길 88-27 · 대표번호 010-4991-5747 · 010-6808-7830</div>
